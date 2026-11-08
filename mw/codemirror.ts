@@ -361,19 +361,19 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 			isWiki = language === 'wikitext',
 			wrapping = isWiki || language === 'html' || language === 'plaintext',
 			container = 'monaco-container';
-		await monaco; // eslint-disable-line @typescript-eslint/await-thenable
-		for (const editor of monaco.editor.getEditors()) {
+		const Monaco = await monaco; // eslint-disable-line @typescript-eslint/await-thenable
+		for (const editor of Monaco.editor.getEditors()) {
 			if (editor.getContainerDomNode().classList.contains(container) && !editor.getDomNode()?.isConnected) {
 				editor.getModel()?.dispose();
 				editor.dispose();
 			}
 		}
-		this.#model = monaco.editor.createModel(textarea.value, language);
+		this.#model = Monaco.editor.createModel(textarea.value, language);
 		this.#container = elt('div', {class: container});
 		this.#refresh();
 		textarea.before(this.#container);
 		textarea.style.display = 'none';
-		this.#editor = monaco.editor.create(this.#container, {
+		this.#editor = Monaco.editor.create(this.#container, {
 			model: this.#model,
 			automaticLayout: true,
 			theme: 'monokai',
@@ -389,16 +389,16 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 			...this.#getMonacoOptions(),
 		});
 		// oxlint-disable-next-line no-bitwise
-		this.#editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.Comma, () => {
+		this.#editor.addCommand(Monaco.KeyMod.CtrlCmd | Monaco.KeyMod.Shift | Monaco.KeyCode.Comma, () => {
 			void openPreference();
 		});
 		if (language === 'json') {
-			monaco.json.jsonDefaults.setDiagnosticsOptions({
+			Monaco.json.jsonDefaults.setDiagnosticsOptions({
 				allowComments: lang === 'jsonc',
 				trailingCommas: lang === 'jsonc' ? 'ignore' : 'error',
 			});
 		}
-		let timer: NodeJS.Timeout;
+		let timer: number;
 		this.#model.onDidChangeContent(() => {
 			clearTimeout(timer);
 			timer = setTimeout(() => {

@@ -26,8 +26,8 @@ export default (): Extension => [
 				{lines} = doc;
 			dom.style.setProperty(indentUnitNum, `${getIndentUnit(state)}ch`);
 			for (const {from, to} of visibleRanges) {
-				const blankLines: number[] = [];
-				let prevWidth = 0;
+				let blankLines: number[] = [],
+					prevWidth = 0;
 				for (let line = doc.lineAt(from); line.from < to;) {
 					const {text, from: f, number} = line;
 					if (f !== view.lineBlockAt(f).from) {
@@ -40,7 +40,7 @@ export default (): Extension => [
 							const min = Math.min(prevWidth, width);
 							if (min) {
 								markers.push(...blankLines.map(pos => getIndentMarker(view, pos, min)));
-								blankLines.length = 0;
+								blankLines = [];
 							}
 						}
 						prevWidth = width;

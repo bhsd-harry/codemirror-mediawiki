@@ -320,7 +320,7 @@ export class CodeMirror6 {
 	 * @param config language configuration
 	 */
 	initialize(config?: unknown): void {
-		let timer: NodeJS.Timeout | undefined;
+		let timer: number | undefined;
 		const {textarea, lang} = this,
 			{value, dir: d, accessKey, tabIndex, lang: l, readOnly, classList} = textarea,
 			{fontSize, lineHeight, border} = getComputedStyle(textarea),
@@ -553,7 +553,7 @@ export class CodeMirror6 {
 			this.#lintSources = lintSources!;
 			linters.set(this.#lang, linterExtension);
 		} else {
-			this.#lintSources.length = 0;
+			this.#lintSources = [];
 			linters.delete(this.#lang);
 		}
 		if (this.#view) {
