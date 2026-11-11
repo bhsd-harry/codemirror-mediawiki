@@ -5,8 +5,9 @@ dist/
 /mediawiki.css
 /*.map
 /package-lock.json
-.eslintcache
-.stylelintcache
+/.eslintcache
+/.stylelintcache
+/.coderabbit.yaml
 /test/*.wiki
 /test/prof*.json
 /test/lilymusic

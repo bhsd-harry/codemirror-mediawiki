@@ -59,7 +59,7 @@
 		"@oxlint/migrate": "^1.90.0",
 		"culori": "^4.0.2",
 		"marked": "^18.1.1",
-		"stylelint-config-recommended": "^18.0.0",
+		"stylelint-config-recommended": "^19.0.0",
 		"oxlint": "^1.90.0",
 		"wikiparser-node": "^2.1.0"
 	},
@@ -76,7 +76,7 @@
 		"esbuild": "^0.28.2",
 		"eslint": "^10.14.0",
 		"http-server": "^14.1.1",
-		"stylelint": "^17.16.0",
+		"stylelint": "^18.0.0",
 		"typescript": "^6.0.3"
 	}
 }

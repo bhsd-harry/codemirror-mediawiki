@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 0.12.3
+
+*2026-11-13*
+
+**Fixed**
+
+- The [openLinks](./README.md#openlinks) extension for external links containing HTML entities
+
 ## 0.12.2
 
 *2026-10-26*
