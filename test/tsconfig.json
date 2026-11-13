@@ -4,6 +4,9 @@
 		"src/*.ts"
 	],
 	"compilerOptions": {
+		"types": [
+			"node"
+		],
 		"target": "ES2024",
 		"module": "esnext",
 		"declaration": false,

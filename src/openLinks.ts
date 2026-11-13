@@ -1,6 +1,7 @@
 import {EditorView, Decoration} from '@codemirror/view';
 import {StateEffect, StateField} from '@codemirror/state';
 import {ensureSyntaxTree} from '@codemirror/language';
+import {decodeHTML} from '@bhsd/browser';
 import {hasTag, getTypes} from './config.js';
 import {
 	isMac,
@@ -58,7 +59,8 @@ const wrapURL = (state: EditorState, range: ActiveRange, str?: boolean): string 
 	if (!str) {
 		return range;
 	}
-	const url = state.sliceDoc(...range).replaceAll(/<!--.*?(?:$|-->)/gsu, '');
+	const url = state.sliceDoc(...range).replaceAll(/<!--.*?(?:$|-->)/gsu, '')
+		.replaceAll(/&(?:[a-z\d]+|#\d+|#x[a-f\d]+);/giu, p => decodeHTML(p));
 	return url.startsWith('//') ? location.protocol + url : url;
 };
 

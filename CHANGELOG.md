@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 4.8.2
+
+*2026-11-13*
+
+**Fixed**
+
+- The [openLinks](./README.md#openlinks) extension for external links containing HTML entities in the MediaWiki mode
+
 ## 4.8.1
 
 *2026-11-08*
