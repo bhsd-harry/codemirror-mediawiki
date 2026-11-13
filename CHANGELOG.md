@@ -6,6 +6,7 @@
 **Fixed**
 
 - The [openLinks](./README.md#openlinks) extension for external links containing HTML entities in the MediaWiki mode
+- The [scrollHandler](https://codemirror.net/docs/ref/#view.EditorView^scrollHandler) is no longer overridden
 
 ## 4.8.1
 

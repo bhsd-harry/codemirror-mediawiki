@@ -352,25 +352,19 @@ export class CodeMirror6 {
 				highlightActiveLineGutter(),
 				search({
 					scrollToMatch(range, view) {
-						const scrollRect = view.scrollDOM.getBoundingClientRect(),
-							startCoords = view.coordsAtPos(range.from, 1),
-							endCoords = view.coordsAtPos(range.to, -1),
+						const {scrollDOM} = view,
+							{from, to, head} = range,
+							scrollRect = scrollDOM.getBoundingClientRect(),
+							startCoords = view.coordsAtPos(from, 1),
+							endCoords = view.coordsAtPos(to, -1),
 							isInViewport = startCoords && startCoords.top >= scrollRect.top
 								&& endCoords && endCoords.bottom <= scrollRect.bottom;
-						return EditorView.scrollIntoView(range, {y: isInViewport ? 'nearest' : 'center'});
-					},
-				}),
-				EditorView.scrollHandler.of((view, {head}, options) => {
-					if (options.x === 'nearest' && options.y === 'center') {
-						const {scrollDOM} = view,
-							{clientHeight} = scrollDOM,
-							{top, height} = view.lineBlockAt(head);
-						if (height < clientHeight - options.yMargin * 2) {
-							scrollDOM.scrollTop = top + (height - clientHeight) / 2;
+						if (!isInViewport) {
+							const {top, height} = view.lineBlockAt(head);
+							scrollDOM.scrollTop = top + (height - scrollDOM.clientHeight) / 2;
 						}
-						options.y = 'nearest';
-					}
-					return false;
+						return EditorView.scrollIntoView(range, {y: 'nearest'});
+					},
 				}),
 				keymap.of([
 					...defaultKeymap,
