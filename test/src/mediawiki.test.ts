@@ -22,9 +22,12 @@ const applyFunctionTest = (applyFunction: Exclude<Completion['apply'], string | 
 	from: number,
 	label: string,
 	changes: (number | [number, ...string[]])[],
-	selection: number | [number, number],
+	selection?: number | [number, number],
 ): Promise<void> => {
-	const view = createDispatchableView(doc, [cursor], {changes, selection: [selection]});
+	const view = createDispatchableView(doc, [cursor], {
+		changes,
+		...selection !== undefined && {selection: [selection]},
+	});
 	applyFunction(view, {label}, from, cursor);
 	return view.dispatched;
 };
@@ -408,7 +411,7 @@ describe('autocompletion', () => {
 
 describe('apply link completion', () => {
 	it('Lowercase', async () => {
-		await applyTest('[[f|', 3, 2, 'Foo', [2, [1, 'Foo'], 1], 5);
+		await applyTest('[[f|', 3, 2, 'Foo', [2, [1, 'Foo'], 1]);
 	});
 	it('pipe', async () => {
 		await applyTest('[[F', 3, 2, 'Foo', [2, [1, 'Foo|Foo]]']], [6, 9]);

@@ -100,7 +100,7 @@ export const loadJSON = (async () => {
 		rvprop: 'content',
 		rvlimit: 1,
 	};
-	(await api)!.get(params).then( // oxlint-disable-line promise/prefer-await-to-then
+	await (await api)!.get(params).then(
 		res => {
 			const [page] = (res as MediaWikiResponse).query.pages;
 			if (page?.revisions) {
@@ -119,12 +119,15 @@ export const loadJSON = (async () => {
 					}
 				}
 				if (json.indent) {
+					({indent} = json);
 					localStorage.setItem(indentKey, json.indent);
 				}
 				if (json.col !== undefined) {
+					({col} = json);
 					localStorage.setItem(colKey, String(json.col));
 				}
 				if (json.theme) {
+					({theme} = json);
 					localStorage.setItem(themeKey, json.theme);
 				}
 				for (const key of codeKeys) {

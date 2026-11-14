@@ -1,12 +1,14 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## 4.8.2
 
-*2026-11-13*
+*2026-11-15*
 
 **Fixed**
 
 - The [openLinks](./README.md#openlinks) extension for external links containing HTML entities in the MediaWiki mode
 - The [scrollHandler](https://codemirror.net/docs/ref/#view.EditorView^scrollHandler) is no longer overridden
+- API query for template data on a MediaWiki site where [Extension:TemplateData](https://www.mediawiki.org/wiki/Extension:TemplateData) is installed
+- [Autocompletion](./README.md#autocompletion) suggestions for page names in the MediaWiki mode on a MediaWiki site when the user types fast and the API query is slow to respond
 
 ## 4.8.1
 

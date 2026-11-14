@@ -73,26 +73,26 @@ export const createDispatchableView = (
 		},
 		dispatch({changes, selection, effects}: Transaction | TransactionSpec) {
 			try {
-				if (changes) {
+				if (changes || transaction.changes) {
 					assert.deepStrictEqual(
 						changes instanceof ChangeSet ? changes.toJSON() : changes,
 						transaction.changes,
 					);
 				}
-				if (selection) {
+				if (selection || transaction.selection) {
 					assert.deepStrictEqual(
 						selection instanceof EditorSelection
 							? selection
-							: EditorSelection.single(selection.anchor, selection.head ?? selection.anchor),
+							: selection && EditorSelection.single(selection.anchor, selection.head ?? selection.anchor),
 						getEditorSelection(transaction.selection!),
 					);
 				}
-				if (effects) {
-					if (!Array.isArray(effects)) {
+				if (effects || transaction.effects) {
+					if (effects && !Array.isArray(effects)) {
 						effects = [effects as StateEffect<unknown>];
 					}
 					assert.deepStrictEqual(
-						(effects as StateEffect<DocRange>[]).map(({value}) => value),
+						(effects as StateEffect<DocRange>[] | undefined)?.map(({value}) => value) ?? [],
 						transaction.effects?.map(([from, to]) => ({from, to})) ?? [],
 					);
 				}

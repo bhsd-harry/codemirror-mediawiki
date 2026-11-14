@@ -191,8 +191,10 @@ export default (
 					}
 					(async () => {
 						const {doc} = view.state,
-							output = await fixer(doc, (target as HTMLDivElement).dataset['rule']);
-						if (output !== doc.toString()) {
+							oldStr = doc.toString(),
+							output = await fixer(doc, (target as HTMLDivElement).dataset['rule']),
+							newStr = doc.toString();
+						if (oldStr === newStr && output !== doc.toString()) {
 							view.dispatch({
 								changes: {from: 0, to: doc.length, insert: output},
 							});

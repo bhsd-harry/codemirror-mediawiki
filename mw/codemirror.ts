@@ -204,6 +204,7 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 	#handler;
 	#monacoHandler: ((key: string) => void) | undefined;
 	#observer: MutationObserver | undefined;
+	#syncTimer: number | undefined;
 	#listener = (): void => {
 		setTheme(this);
 	};
@@ -343,6 +344,12 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 		toggleButton(this.$toolbar, 'lineWrapping', true);
 	}
 
+	/** 将 Monaco 编辑器内容同步到 textarea */
+	#sync(): void {
+		this.#syncTimer = undefined;
+		this.textarea.value = this.#model!.getValue();
+	}
+
 	/** 初始化 Monaco 编辑器 */
 	async #initMonaco(): Promise<void> {
 		const CDN = baseData.CDN || baseCDN;
@@ -398,11 +405,10 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 				trailingCommas: lang === 'jsonc' ? 'ignore' : 'error',
 			});
 		}
-		let timer: number;
 		this.#model.onDidChangeContent(() => {
-			clearTimeout(timer);
-			timer = setTimeout(() => {
-				textarea.value = this.#model!.getValue();
+			clearTimeout(this.#syncTimer);
+			this.#syncTimer = setTimeout(() => {
+				this.#sync();
 			}, 400);
 		});
 		this.#monacoHandler = (key): void => {
@@ -432,6 +438,10 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 			textarea.style.display = 'none';
 			$textarea.data('jquery.textSelection', monacoTextSelection);
 		} else if (!show && this.#visible) {
+			if (this.#syncTimer !== undefined) {
+				clearTimeout(this.#syncTimer);
+				this.#sync();
+			}
 			this.#container!.style.display = 'none';
 			textarea.style.display = '';
 			$textarea.removeData('jquery.textSelection');
@@ -445,6 +455,7 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 			this.toggle(false);
 		}
 		if (this.#editor) {
+			clearTimeout(this.#syncTimer);
 			this.#editor.dispose();
 			this.#model!.dispose();
 			this.#container!.remove();
@@ -486,7 +497,7 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 
 	/** 获取编辑器内容 */
 	getContent(): string {
-		return this.view ? this.view.state.doc.toString() : this.#model!.getValue();
+		return this.view?.state.doc.toString() ?? this.#model?.getValue() ?? this.textarea.value;
 	}
 
 	#getMonacoOptions(): editor.IEditorOptions & editor.IGlobalEditorOptions {

@@ -70,9 +70,14 @@ const isExtRange = (from: string[], to: string[], empty: boolean, names: string[
  */
 export const getWikiKeymap = ({key, pre = '', post = '', splitlines}: KeymapConfig): KeyBinding => ({
 	key,
-	run(view): true {
+	run(view): boolean {
 		const {state} = view,
-			tree = syntaxTree(state);
+			{readOnly, doc} = state;
+		if (readOnly) {
+			return false;
+		}
+		const tree = syntaxTree(state),
+			seen = new Set<string>();
 		view.dispatch(state.changeByRange(({from, to, empty}) => {
 			let before = pre,
 				after = post;
@@ -109,9 +114,16 @@ export const getWikiKeymap = ({key, pre = '', post = '', splitlines}: KeymapConf
 				}
 			}
 			if (splitlines) {
-				const start = state.doc.lineAt(from).from,
-					end = state.doc.lineAt(to).to,
-					insert = encapsulateLines(state.sliceDoc(start, end), before, after);
+				const startLine = doc.lineAt(from),
+					start = startLine.from,
+					endLine = doc.lineAt(to),
+					end = endLine.to,
+					label = `${start}-${end}`;
+				if (seen.has(label)) {
+					return {range: EditorSelection.cursor(start)};
+				}
+				seen.add(`${start}-${end}`);
+				const insert = encapsulateLines(state.sliceDoc(start, end), before, after);
 				return {
 					range: EditorSelection.range(start, start + insert.length),
 					changes: {from: start, to: end, insert},

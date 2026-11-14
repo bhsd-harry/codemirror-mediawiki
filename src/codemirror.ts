@@ -238,6 +238,7 @@ export class CodeMirror6 {
 	#lintSources: LintSource[] = [];
 	#customHighlightStyles = getDefaultCustomHighlightStyles();
 	#font: string | false | undefined;
+	#syncTimer: number | undefined;
 
 	/** textarea element */
 	get textarea(): HTMLTextAreaElement {
@@ -315,12 +316,19 @@ export class CodeMirror6 {
 		return lang;
 	}
 
+	/** 将编辑器内容同步到textarea */
+	#sync(): void {
+		this.#syncTimer = undefined;
+		const {textarea, view} = this;
+		textarea.value = view!.state.doc.toString();
+		textarea.dispatchEvent(new InputEvent('input'));
+	}
+
 	/**
 	 * Initialize the editor
 	 * @param config language configuration
 	 */
 	initialize(config?: unknown): void {
-		let timer: number | undefined;
 		const {textarea, lang} = this,
 			{value, dir: d, accessKey, tabIndex, lang: l, readOnly, classList} = textarea,
 			{fontSize, lineHeight, border} = getComputedStyle(textarea),
@@ -412,10 +420,9 @@ export class CodeMirror6 {
 					selectionSet,
 				}) => {
 					if (docChanged) {
-						clearTimeout(timer);
-						timer = setTimeout(() => {
-							textarea.value = state.doc.toString();
-							textarea.dispatchEvent(new InputEvent('input'));
+						clearTimeout(this.#syncTimer);
+						this.#syncTimer = setTimeout(() => {
+							this.#sync();
 						}, 400);
 						if (!noDetectionLangs.has(this.#lang) && !startDoc.toString().trim()) {
 							this.setIndent(this.#indentStr);
@@ -721,6 +728,10 @@ export class CodeMirror6 {
 				this.#view!.scrollDOM.scrollTop = scrollTop;
 			});
 		} else if (!show && this.#visible) {
+			if (this.#syncTimer !== undefined) {
+				clearTimeout(this.#syncTimer);
+				this.#sync();
+			}
 			const {state: {selection: {main: {from, to, head}}}, hasFocus} = this.#view,
 				{scrollTop} = this.#view.scrollDOM;
 			this.#view.dom.style.setProperty('display', 'none', 'important');

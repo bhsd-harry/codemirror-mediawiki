@@ -44,7 +44,7 @@ declare interface ApiResponse {
 
 declare type Executer<T = ApiValidateError> = (text: string) => Promise<T[]>;
 
-let highSet: Promise<Set<string>> | undefined;
+let highSet: Promise<Set<string> | undefined> | undefined;
 
 const getMsgKey = (type: string): string => `linter-category-${type}`,
 	getRuleKey = (type: string): string => `parsoid-${type}`,
@@ -112,16 +112,22 @@ export const getParsoidLintSource = async (title: string, opt?: Option | LiveOpt
 	const api = new mw.Api(),
 		rest = new mw.Rest();
 	highSet ??= (async () => {
-		const {high, medium, low} = (await api.get({
-			action: 'query',
-			meta: 'siteinfo',
-			siprop: 'general',
-		} satisfies ApiQuerySiteinfoParams) as ApiResponse).query!.general.linter;
-		parsoidRules.push(...[...high, ...medium, ...low].map(getRuleKey));
-		if (preferenceDialog.layout) {
-			preferenceDialog.layout.addTabPanels(buildPanel('Parsoid', parsoidRules), 2);
+		try {
+			const {high, medium, low} = (await api.get({
+				action: 'query',
+				meta: 'siteinfo',
+				siprop: 'general',
+			} satisfies ApiQuerySiteinfoParams) as ApiResponse).query!.general.linter;
+			parsoidRules.push(...[...high, ...medium, ...low].map(getRuleKey));
+			if (preferenceDialog.layout) {
+				preferenceDialog.layout.addTabPanels(buildPanel('Parsoid', parsoidRules), 2);
+			}
+			return new Set(high);
+		} catch (e) {
+			console.error(e);
+			highSet = undefined;
+			return undefined;
 		}
-		return new Set(high);
 	})();
 	const execute = getExecuter<ParsoidError>(
 		rest,
@@ -136,7 +142,7 @@ export const getParsoidLintSource = async (title: string, opt?: Option | LiveOpt
 		const errors = await execute(doc.toString()),
 			config = await getOpt(opt),
 			defaultSeverity = config?.['defaultSeverity'] as string | number | undefined ?? 2,
-			error = await highSet!;
+			error = await highSet ?? new Set();
 		await api.loadMessagesIfMissing(errors.map(({type}) => getMsgKey(type)));
 		return errors
 			.filter(({type, dsr: [from, to]}) => from <= to
@@ -202,12 +208,13 @@ export const getTemplateDataLintSource = async (
 						{pages, normalized = [], redirects = []} = await api.post({
 							titles: batch.join('|'),
 						}) as ApiResponse,
-						data = Object.values(pages!);
+						data = pages ? Object.values(pages) : [];
 					for (const name of batch) {
-						const page = data.find(
-							({title}) => title === name
-								|| title === [...normalized, ...redirects].find(({from}) => from === name)?.to,
-						);
+						const normalizedName = normalized.find(({from}) => from === name)?.to ?? name,
+							page = data.find(
+								({title}) => title === normalizedName
+									|| title === redirects.find(({from}) => from === normalizedName)?.to,
+							);
 						templateData.set(name, page);
 					}
 				}

@@ -135,18 +135,9 @@ export default async ($textarea: JQuery<HTMLTextAreaElement>, readOnly: boolean,
 		'oojs-ui.styles.icons-layout',
 		...hasCodeEditor ? ['ext.codeEditor.icons', 'mediawiki.api'] : ['oojs-ui.styles.icons-editing-list'],
 	]);
-	if (hasCodeEditor) {
-		try {
-			await new mw.Api().loadMessagesIfMissing([
-				'codeeditor-indent',
-				'codeeditor-outdent',
-				'codeeditor-invisibleChars-toggle',
-				'codeeditor-lineWrapping-toggle',
-				'codeeditor-gotoline',
-				'codemirror-prefs-autocomplete',
-			]);
-		} catch {}
-	}
+	try {
+		await new mw.Api().loadMessagesIfMissing(Object.keys(messages));
+	} catch {}
 	// `id="wpTextbox1"`的textarea可能由`ext.wikiEditor`直接添加工具栏
 	context ??= $textarea.data('wikiEditorContext') as WikiEditorContext | undefined;
 	if (context) {

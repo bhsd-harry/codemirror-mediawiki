@@ -26,7 +26,8 @@ export const detectIndent = (text: string | Text, defaultIndent: string, lang: s
 	}
 	const lineSpaces: number[] = [],
 		lines = typeof text === 'string' ? text.split('\n') : getLines(text);
-	let tabLines = 0;
+	let tabLines = 0,
+		minSpaces = 8;
 	for (const line of lines) {
 		if (!line.trim()) {
 			continue;
@@ -47,6 +48,9 @@ export const detectIndent = (text: string | Text, defaultIndent: string, lang: s
 		}
 		if (spaces > 1 && spaces >= tabs * 2) {
 			lineSpaces.push(spaces);
+			if (spaces < minSpaces) {
+				minSpaces = spaces;
+			}
 		}
 	}
 	const {length} = lineSpaces;
@@ -55,7 +59,7 @@ export const detectIndent = (text: string | Text, defaultIndent: string, lang: s
 	} else if (tabLines === length) {
 		return defaultIndent;
 	}
-	for (let i = Math.min(...lineSpaces, 8); i > 2; i--) {
+	for (let i = minSpaces; i > 2; i--) {
 		if (lineSpaces.every(s => s % i === 0)) {
 			return ' '.repeat(i);
 		}
