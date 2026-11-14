@@ -50,7 +50,7 @@ export const findEnclosingPlainBrackets = (
 			}]`,
 			'gu',
 		),
-		str = state.sliceDoc(pos, pos + maxScanDistance);
+		str = state.sliceDoc(pos, pos + maxScanDistance / 2);
 	let mt = re.exec(str);
 	while (mt) {
 		const result = matchBrackets(state, pos + mt.index + 1, -1, config),

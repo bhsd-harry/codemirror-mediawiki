@@ -104,7 +104,12 @@ export default (
 					void update({view, docChanged: true});
 				}
 			}, 100);
-			return {update};
+			return {
+				update,
+				destroy() {
+					clearInterval(timer);
+				},
+			};
 		}),
 		EditorView.theme({
 			[`.${cls}`]: {
