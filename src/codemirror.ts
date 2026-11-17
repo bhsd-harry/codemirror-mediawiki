@@ -35,6 +35,7 @@ import {tags} from '@lezer/highlight';
 import elt from 'crelt';
 import {stickyScrollEffect} from '@bhsd/codemirror-stickyscroll';
 import {getParserConfig} from '@bhsd/cm-util';
+import {Destroyed} from '@bhsd/common';
 import {
 	diagnosticSelector,
 	baseData,
@@ -368,8 +369,11 @@ export class CodeMirror6 {
 							isInViewport = startCoords && startCoords.top >= scrollRect.top
 								&& endCoords && endCoords.bottom <= scrollRect.bottom;
 						if (!isInViewport) {
-							const {top, height} = view.lineBlockAt(head);
-							scrollDOM.scrollTop = top + (height - scrollDOM.clientHeight) / 2;
+							const {top, height} = view.lineBlockAt(head),
+								{clientHeight} = scrollDOM;
+							if (height < clientHeight - 10) {
+								scrollDOM.scrollTop = top + (height - clientHeight) / 2;
+							}
 						}
 						return EditorView.scrollIntoView(range, {y: 'nearest'});
 					},
@@ -725,7 +729,9 @@ export class CodeMirror6 {
 				this.#view.focus();
 			}
 			requestAnimationFrame(() => {
-				this.#view!.scrollDOM.scrollTop = scrollTop;
+				if (this.#view) {
+					this.#view.scrollDOM.scrollTop = scrollTop;
+				}
 			});
 		} else if (!show && this.#visible) {
 			if (this.#syncTimer !== undefined) {
@@ -757,8 +763,15 @@ export class CodeMirror6 {
 				listener(this.#view);
 			}
 			this.#view.destroy();
+			this.#view = undefined;
 		}
-		Object.setPrototypeOf(this, null);
+		this.langConfig = undefined;
+		this.lsp = undefined;
+		this.#nestedMWLanguage = undefined;
+		this.#lintSources = [];
+		this.#customHighlightStyles = getDefaultCustomHighlightStyles();
+		this.#decorationPlugins.length = 0;
+		Object.setPrototypeOf(this, Destroyed);
 	}
 
 	/**

@@ -201,11 +201,11 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 	#model: IWikitextModel | undefined;
 	#editor: editor.IStandaloneCodeEditor | undefined;
 	#init: Promise<void> | undefined;
-	#handler;
+	#handler: ((obj: ExtCodeMirror) => void) | undefined;
 	#monacoHandler: ((key: string) => void) | undefined;
 	#observer: MutationObserver | undefined;
 	#syncTimer: number | undefined;
-	#listener = (): void => {
+	#listener: (() => void) | undefined = () => {
 		setTheme(this);
 	};
 
@@ -459,16 +459,23 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 			this.#editor.dispose();
 			this.#model!.dispose();
 			this.#container!.remove();
+			this.#editor = undefined;
+			this.#model = undefined;
+			this.#container = undefined;
 		}
 		this.$textarea.data('CodeMirror6', null);
 		this.$toolbar?.removeClass(['readonly', 'wiki', 'coding'].map(s => `codemirror-${s}`).join(' '))
 			.find(getGroup(['', 'format', 'more', 'search']))
 			.remove();
-		mwHook.remove(this.#handler);
+		mwHook.remove(this.#handler!);
+		this.#handler = undefined;
 		if (this.#monacoHandler) {
 			monacoHook.remove(this.#monacoHandler);
+			this.#monacoHandler = undefined;
 		}
 		this.#removeThemeListener();
+		this.#observer = undefined;
+		this.#listener = undefined;
 		instances.delete(this.textarea);
 		super.destroy();
 	}
@@ -738,14 +745,14 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 
 	#removeThemeListener(): void {
 		this.#observer?.disconnect();
-		mediaQuery.removeEventListener('change', this.#listener);
+		mediaQuery.removeEventListener('change', this.#listener!);
 	}
 
 	override setTheme(theme: string, auto?: boolean): void {
 		if (theme === 'auto') {
 			this.#observer ??= getObserver(this);
 			this.#observer.observe(documentElement, {attributes: true, attributeFilter: ['class', 'color-mode']});
-			mediaQuery.addEventListener('change', this.#listener);
+			mediaQuery.addEventListener('change', this.#listener!);
 			setTheme(this);
 			return;
 		} else if (!auto) {

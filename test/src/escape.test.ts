@@ -4,8 +4,6 @@ import Parser from 'wikiparser-node';
 import {escapeHTML, escapeURI, escapeWiki} from '../../dist/escape.js';
 import {createDispatchableView} from './util.js';
 
-const lsp = Parser.createLanguageService() as unknown as Parameters<typeof escapeWiki>[1];
-
 describe('escape', () => {
 	it('escape named entities', () => {
 		assert.strictEqual(escapeHTML('"'), '&quot;');
@@ -26,6 +24,7 @@ describe('escape', () => {
 		assert.strictEqual(escapeURI('='), '%3D');
 	});
 	it('escape magic word', async () => {
+		using lsp = Parser.createLanguageService() as unknown as Parameters<typeof escapeWiki>[1];
 		const view = createDispatchableView(
 			'<ref name=foo/>\n<p id=bar>\n{|\n|[[baz|baz]]',
 			[[0, 15], [16, 26], [27, 42]],
