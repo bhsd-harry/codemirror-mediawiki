@@ -202,7 +202,7 @@ describe('codeFolding', () => {
 	it('fold at cursor', async () => {
 		await commandAtTest(mix, [6, [25, 27], 35], [[5, 8], [31, 33]], 35);
 		await commandAtTest(mix, [6, [24, 27]], [[5, 8], [25, 35]], 35);
-		await commandAtTest(mix, [17, 44], [[17, 37]]);
+		await commandAtTest(mix, [17, 44], [[17, 37], [44, 46]]);
 		await commandAtTest(mix, [44], [[44, 46]]);
 	});
 });

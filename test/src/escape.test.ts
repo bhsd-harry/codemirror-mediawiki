@@ -24,22 +24,22 @@ describe('escape', () => {
 		assert.strictEqual(escapeURI('='), '%3D');
 	});
 	it('escape magic word', async () => {
-		using lsp = Parser.createLanguageService() as unknown as Parameters<typeof escapeWiki>[1];
-		const view = createDispatchableView(
-			'<ref name=foo/>\n<p id=bar>\n{|\n|[[baz|baz]]',
-			[[0, 15], [16, 26], [27, 42]],
-			{
-				changes: [
-					[15, '<ref name=foo/>'],
-					1,
-					[10, '<p id{{=}}bar>'],
-					1,
-					[15, '{{{!}}', '{{!}}[[baz|baz]]'],
-				],
-				selection: [[0, 15], [16, 30], [31, 54]],
-			},
-			[],
-		);
+		const lsp = Parser.createLanguageService() as unknown as Parameters<typeof escapeWiki>[1],
+			view = createDispatchableView(
+				'<ref name=foo/>\n<p id=bar>\n{|\n|[[baz|baz]]',
+				[[0, 15], [16, 26], [27, 42]],
+				{
+					changes: [
+						[15, '<ref name=foo/>'],
+						1,
+						[10, '<p id{{=}}bar>'],
+						1,
+						[15, '{{{!}}', '{{!}}[[baz|baz]]'],
+					],
+					selection: [[0, 15], [16, 30], [31, 54]],
+				},
+				[],
+			);
 		void escapeWiki(view, lsp);
 		return view.dispatched;
 	});

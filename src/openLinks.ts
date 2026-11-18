@@ -48,8 +48,8 @@ const modKey = isMac ? 'metaKey' : 'ctrlKey',
 	openLinksCls = 'cm-open-links',
 	activeLinkCls = 'cm-active-link',
 	activeLink = Decoration.mark({class: activeLinkCls}),
-	openLinksEffect = StateEffect.define<Pos | null>();
-let frame: number | undefined;
+	openLinksEffect = StateEffect.define<Pos | null>(),
+	frames = new WeakMap<EditorView, number | undefined>();
 
 const toggleOpenLinks = (view: EditorView, toggle = false): void => {
 	view.dom.classList.toggle(openLinksCls, toggle);
@@ -199,13 +199,17 @@ export const getOpenLinksExtension = (
 				}
 			},
 			mousemove(e, view) {
+				const frame = frames.get(view);
 				if (frame) {
 					cancelAnimationFrame(frame);
 				}
-				frame = requestAnimationFrame(() => {
-					toggleOpenLinks(view, e[modKey]);
-					view.dispatch({effects: openLinksEffect.of(view.posAndSideAtCoords(e))});
-				});
+				frames.set(
+					view,
+					requestAnimationFrame(() => {
+						toggleOpenLinks(view, e[modKey]);
+						view.dispatch({effects: openLinksEffect.of(view.posAndSideAtCoords(e))});
+					}),
+				);
 			},
 			mousedown(e, view) {
 				if (

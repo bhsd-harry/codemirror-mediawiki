@@ -128,7 +128,7 @@ export default (
 						create(): TooltipView {
 							const dom = elt('div', {class: selector.slice(1)});
 							dom.style.font = getComputedStyle(view.contentDOM).font;
-							if (ref) {
+							if (ref?.length) {
 								const {start, end} = ref[0]!.range,
 									anchor = posToIndex(doc, start),
 									head = posToIndex(doc, end);

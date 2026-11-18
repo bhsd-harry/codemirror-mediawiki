@@ -1,7 +1,7 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## 4.8.2
 
-*2026-11-15*
+*2026-11-29*
 
 **Fixed**
 
@@ -9,6 +9,10 @@
 - The [scrollHandler](https://codemirror.net/docs/ref/#view.EditorView^scrollHandler) is no longer overridden
 - API query for template data on a MediaWiki site where [Extension:TemplateData](https://www.mediawiki.org/wiki/Extension:TemplateData) is installed
 - [Autocompletion](./README.md#autocompletion) suggestions for page names in the MediaWiki mode on a MediaWiki site when the user types fast and the API query is slow to respond
+- Potential issues when there are multiple CodeMirror editors on the same page
+- Keyboard shortcut `Ctrl` + `Shift` + `[`/`Cmd` + `Alt` + `[` now folds all sections and tables at multiple cursors in the MediaWiki mode
+- The [indentGuide](./README.md#indentguide) extension for blank lines
+- ESLint configurations that disable specific global variables using `off` in the JavaScript mode
 
 ## 4.8.1
 

@@ -40,8 +40,8 @@ export default (): Extension => [
 							const min = Math.min(prevWidth, width);
 							if (min) {
 								markers.push(...blankLines.map(pos => getIndentMarker(view, pos, min)));
-								blankLines = [];
 							}
+							blankLines = [];
 						}
 						prevWidth = width;
 						if (width) {

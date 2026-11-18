@@ -47,6 +47,9 @@ export const markGlobalsAndDocTag: Mark = (tree, visibleRanges, state, cm) => {
 			allGlobals = new Set(builtinGlobals);
 			if (env) {
 				for (const key in env) {
+					if (!env[key]) {
+						continue;
+					}
 					const obj = (eslint.environments as Map<string, {globals: Record<string, false>}>).get(key)
 						?.globals;
 					if (obj) {
@@ -58,7 +61,7 @@ export const markGlobalsAndDocTag: Mark = (tree, visibleRanges, state, cm) => {
 			}
 			if (globals) {
 				for (const k in globals) {
-					allGlobals.add(k);
+					allGlobals[globals[k] === 'off' ? 'delete' : 'add'](k);
 				}
 			}
 		}

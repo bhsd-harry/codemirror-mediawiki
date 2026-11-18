@@ -245,7 +245,7 @@ export default (configs?: BracketConfig): Extension => {
 				if (frame) {
 					cancelAnimationFrame(frame);
 				}
-				if (!selection) {
+				if (!selection || !(e.buttons & 1)) { // oxlint-disable-line no-bitwise
 					return false;
 				}
 				const head = view.posAtCoords(e),

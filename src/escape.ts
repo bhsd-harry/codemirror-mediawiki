@@ -73,12 +73,16 @@ export const escapeHTML = (str: string): string => [...str].map(c => {
 	 */
 	escapeWiki = async (view: EditorView, lsp: Exclude<ReturnType<typeof getLSP>, undefined>): Promise<void> => {
 		const {state} = view,
-			{ranges} = state.selection,
+			{doc, selection: {ranges}} = state,
+			oldDoc = doc.toString(),
 			replacements = new WeakMap<SelectionRange, string | undefined>();
 		for (const range of ranges) {
 			// oxlint-disable-next-line no-await-in-loop
 			const [action] = await lsp.provideRefactoringAction(sliceDoc(state, range));
 			replacements.set(range, action?.edit!.changes!['']![0]!.newText);
+		}
+		if (view.state.doc.toString() !== oldDoc) {
+			return;
 		}
 		view.dispatch(state.changeByRange(range => {
 			const insert = replacements.get(range);
@@ -109,7 +113,7 @@ const handlerBase = (view: EditorView, e: PointerEvent): void => {
 	view.focus();
 };
 
-let items: HTMLElement[] | undefined;
+const itemsMap = new WeakMap<CodeMirror6, HTMLElement[]>();
 
 menuRegistry.push({
 	name: 'escape',
@@ -117,7 +121,7 @@ menuRegistry.push({
 		return lang === 'mediawiki' && view!.state.selection.ranges.some(({empty}) => !empty);
 	},
 	getItems(cm): HTMLElement[] {
-		if (!items) {
+		if (!itemsMap.has(cm)) {
 			const view = cm.view!,
 				btnHTML = elt('div', 'HTML escape'),
 				btnURI = elt('div', 'URI encode/decode');
@@ -129,7 +133,7 @@ menuRegistry.push({
 				replaceSelections(view, escapeURI);
 				handlerBase(view, e);
 			});
-			items = [btnHTML, btnURI];
+			const items = [btnHTML, btnURI];
 			const lsp = getLSP(view, false, {getConfig: cm.getWikiConfig, cdn: baseData.CDN});
 			if (lsp && 'provideRefactoringAction' in lsp) {
 				const btnWiki = elt('div', 'Escape with magic words');
@@ -139,8 +143,9 @@ menuRegistry.push({
 				});
 				items.unshift(btnWiki);
 			}
+			itemsMap.set(cm, items);
 		}
-		return items;
+		return itemsMap.get(cm)!;
 	},
 });
 

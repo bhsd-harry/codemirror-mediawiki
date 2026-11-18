@@ -63,7 +63,8 @@ if (location.pathname.startsWith('/codemirror-mediawiki')) {
 		linters: Record<string, LintSource | undefined> = {};
 	let config: MwConfig | Dialect | undefined,
 		mwConfig: MwConfig | undefined,
-		fetchConfig: Promise<ConfigData> | undefined;
+		fetchConfig: Promise<ConfigData> | undefined,
+		currentLang: string | undefined;
 
 	/**
 	 * 获取选项的样式
@@ -77,6 +78,7 @@ if (location.pathname.startsWith('/codemirror-mediawiki')) {
 	 * @param lang 语言
 	 */
 	const init = async (lang: string): Promise<void> => {
+		currentLang = lang;
 		const isMediaWiki = lang === 'mediawiki',
 			display = isMediaWiki ? '' : 'none',
 			revertDisplay = isMediaWiki ? 'none' : '',
@@ -113,6 +115,9 @@ if (location.pathname.startsWith('/codemirror-mediawiki')) {
 			config = mwConfig;
 		} else if (lang === 'abusefilter') {
 			config = abusefilterDialect;
+		}
+		if (currentLang !== lang) {
+			return;
 		}
 		await cm.setLanguage(lang, config);
 		if (search.get('lint') !== '0' && !Object.hasOwn(linters, lang)) {

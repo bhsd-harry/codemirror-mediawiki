@@ -51,7 +51,7 @@ export const getHoverFromApi = async (
 	paramSuggest: ApiSuggest,
 	templatedata?: boolean,
 ): Promise<Hover | undefined> => {
-	const node = ensureSyntaxTree(state, pos + Math.max(side, 0))?.resolve(pos, side),
+	const node = ensureSyntaxTree(state, pos)?.resolve(pos, side),
 		{doc} = state;
 	if (node && hasTag(node.name, 'templateName')) {
 		const result = await paramSuggest(sliceDoc(state, node), templatedata),

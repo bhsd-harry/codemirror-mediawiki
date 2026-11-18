@@ -29,7 +29,7 @@ export const nextDiagnostic = (cm: CodeMirror6): boolean => {
 		{state} = view,
 		{diagnostics} = state.field(cm.getLintExtension()![2][0]),
 		{from, to} = state.selection.main,
-		next = myFindDiagnostic(diagnostics, from, to) ?? myFindDiagnostic(diagnostics, 0);
+		next = myFindDiagnostic(diagnostics, from, to) ?? myFindDiagnostic(diagnostics, 0, -1);
 	if (!next || next.from === from && next.to === to) {
 		return false;
 	}

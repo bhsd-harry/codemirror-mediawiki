@@ -538,14 +538,20 @@ export const mySelectedLines = (view: EditorView): BlockInfo[] => {
 	return lines;
 };
 
-const myFoldCode = (view: EditorView, {from, to}: BlockInfo): boolean => {
+function myFoldCode(view: EditorView, line: BlockInfo): boolean;
+function myFoldCode(view: EditorView, line: BlockInfo, dry: true): StateEffect<DocRange> | false;
+function myFoldCode(view: EditorView, {from, to}: BlockInfo, dry?: boolean): StateEffect<DocRange> | boolean {
 	const range = foldable(view.state, from, to);
 	if (range) {
-		view.dispatch({effects: foldEffect.of(range)});
+		const effects = foldEffect.of(range);
+		if (dry) {
+			return effects;
+		}
+		view.dispatch({effects});
 		return true;
 	}
 	return false;
-};
+}
 
 const myUnfoldCode = (view: EditorView, line: BlockInfo): StateEffect<DocRange> | undefined => {
 	const folded = myFindFold(view, line);
@@ -577,9 +583,14 @@ export const foldAt: Command = view => {
 		return execute(view, effects, anchor);
 	}
 	for (const line of mySelectedLines(view)) {
-		if (myFoldCode(view, line)) {
-			return true;
+		const effect = myFoldCode(view, line, true);
+		if (effect) {
+			effects.push(effect);
 		}
+	}
+	if (effects.length > 0) {
+		view.dispatch({effects});
+		return true;
 	}
 	return false;
 };

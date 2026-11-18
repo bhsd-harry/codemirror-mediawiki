@@ -347,7 +347,7 @@ export class CodeMirror6 {
 				this.#theme.of(light),
 				this.#customHighlight.of(this.#getCustomHighlightExtension()),
 				this.#indent.of(this.#getIndent(value)),
-				this.#column.of(this.#getColumnGuide(this.#col)),
+				this.#column.of([]),
 				syntaxHighlighting(defaultHighlightStyle, {fallback: true}),
 				EditorView.contentAttributes.of({
 					accesskey: accessKey,
@@ -476,6 +476,9 @@ export class CodeMirror6 {
 		this.toggle(true);
 		this.#view.dom.addEventListener('click', optionalFunctions.foldHandler(this.#view));
 		this.prefer({});
+		if (this.#col) { // 需要编辑器的DOM尺寸
+			this.setColumnGuide(this.#col);
+		}
 		this.#init = true;
 	}
 

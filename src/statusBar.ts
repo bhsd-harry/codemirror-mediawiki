@@ -192,11 +192,10 @@ export default (
 					(async () => {
 						const {doc} = view.state,
 							oldStr = doc.toString(),
-							output = await fixer(doc, (target as HTMLDivElement).dataset['rule']),
-							newStr = doc.toString();
-						if (oldStr === newStr && output !== doc.toString()) {
+							insert = await fixer(doc, (target as HTMLDivElement).dataset['rule']);
+						if (insert !== oldStr && view.state.doc.toString() === oldStr) {
 							view.dispatch({
-								changes: {from: 0, to: doc.length, insert: output},
+								changes: {from: 0, to: doc.length, insert},
 							});
 						}
 						view.focus();

@@ -326,7 +326,7 @@ const map = {
 			detail: 'loop',
 			type: 'keyword',
 		}),
-		snippetCompletion('for ${...} in ${...} do\n\t${}\nend', {
+		snippetCompletion('for ${variables} in ${iterator} do\n\t${}\nend', {
 			label: 'for',
 			detail: 'in loop',
 			type: 'keyword',

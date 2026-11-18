@@ -158,7 +158,7 @@ export const toConfigGetter = (
 	configGetter?: ConfigGetter,
 	articlePath?: string,
 ): ConfigGetter | undefined => articlePath
-	? async (): Promise<ConfigData> => Object.assign(await (configGetter ?? wikiparse.getConfig)(), {articlePath})
+	? async (): Promise<ConfigData> => ({...await (configGetter ?? wikiparse.getConfig)(), articlePath})
 	: configGetter;
 
 /** 检测 wikiparse 是否可用 */
@@ -288,7 +288,7 @@ export const useUnderscore = (title: string, underscore: boolean): string =>
  * 生成语法高亮扩展
  * @param args 传递给 `HighlightStyle.define` 的参数
  */
-export const getHighlightExtension = (...args: Parameters<(typeof HighlightStyle)['define']>): Extension =>
+export const getHighlightExtension = (...args: Parameters<typeof HighlightStyle['define']>): Extension =>
 	syntaxHighlighting(HighlightStyle.define(...args));
 
 /** 加载 marked 库 */
