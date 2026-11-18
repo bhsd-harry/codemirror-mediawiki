@@ -17,7 +17,7 @@ export const getSignatureHelp = ({signatures, activeParameter: active}: Signatur
 	signatures.map(signature => {
 		const {label, parameters, activeParameter = active} = signature,
 			safeLabel = escHTML(label);
-		if (activeParameter! < 0 || activeParameter! >= parameters!.length) {
+		if (activeParameter! < 0 || parameters && activeParameter! >= parameters.length) {
 			return safeLabel;
 		}
 		const colon = safeLabel.indexOf(':'),

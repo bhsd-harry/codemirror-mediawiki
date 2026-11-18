@@ -28,8 +28,8 @@ declare interface LinkParser {
 const modKey = isMac ? 'metaKey' : 'ctrlKey',
 	activeLinkCls = 'cm-active-link',
 	activeLink = Decoration.mark({class: activeLinkCls}),
-	openLinksEffect = StateEffect.define<Pos | null>();
-let frame: number | undefined;
+	openLinksEffect = StateEffect.define<Pos | null>(),
+	frames = new WeakMap<EditorView, number | undefined>();
 
 const wrapURL = (state: EditorState, range: ActiveRange, str?: boolean): string | ActiveRange => {
 	if (!str) {
@@ -156,12 +156,16 @@ export const getOpenLinksExtension = (
 		}),
 		EditorView.domEventHandlers({
 			mousemove(e, view) {
+				const frame = frames.get(view);
 				if (frame) {
 					cancelAnimationFrame(frame);
 				}
-				frame = requestAnimationFrame(() => {
-					view.dispatch({effects: openLinksEffect.of(view.posAndSideAtCoords(e))});
-				});
+				frames.set(
+					view,
+					requestAnimationFrame(() => {
+						view.dispatch({effects: openLinksEffect.of(view.posAndSideAtCoords(e))});
+					}),
+				);
 			},
 			mousedown(e, view) {
 				if (

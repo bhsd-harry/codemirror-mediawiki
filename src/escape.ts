@@ -69,12 +69,16 @@ export const escapeHTML = (str: string): string => [...str].map(c => {
 	 */
 	escapeWiki = async (view: EditorView, lsp: Exclude<ReturnType<typeof getLSP>, undefined>): Promise<void> => {
 		const {state} = view,
-			{ranges} = state.selection,
+			{doc, selection: {ranges}} = state,
+			oldDoc = doc.toString(),
 			replacements = new WeakMap<SelectionRange, string | undefined>();
 		for (const range of ranges) {
 			// oxlint-disable-next-line no-await-in-loop
 			const [action] = await lsp.provideRefactoringAction(sliceDoc(state, range));
 			replacements.set(range, action?.edit!.changes!['']![0]!.newText);
+		}
+		if (view.state.doc.toString() !== oldDoc) {
+			return;
 		}
 		view.dispatch(state.changeByRange(range => {
 			const insert = replacements.get(range);

@@ -82,7 +82,7 @@ const tagNames = [
 	'templatevariableName',
 ] as const;
 
-export type TagName = (typeof tagNames)[number];
+export type TagName = typeof tagNames[number];
 
 /**
  * All HTML/XML tags permitted in MediaWiki Core.

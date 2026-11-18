@@ -1,6 +1,6 @@
 import {Decoration, EditorView} from '@codemirror/view';
 import {StateField} from '@codemirror/state';
-import {ensureSyntaxTree} from '@codemirror/language';
+import {ensureSyntaxTree, syntaxTree} from '@codemirror/language';
 import {voidHtmlTags, selfClosingTags, hasTag} from './config.js';
 import {matchingCls, nonmatchingCls} from './constants.js';
 import {sliceDoc, pushDecoration} from './util.js';
@@ -157,8 +157,8 @@ const tagMatchingState = /* #__PURE__ */ StateField.define<DecorationSet>({
 	create() {
 		return Decoration.none;
 	},
-	update(deco, {docChanged, selection, state}) {
-		if (!docChanged && !selection) {
+	update(deco, {docChanged, selection, state, startState}) {
+		if (!docChanged && !selection && syntaxTree(state) === syntaxTree(startState)) {
 			return deco;
 		}
 		const decorations: Range<Decoration>[] = [];

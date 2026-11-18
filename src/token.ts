@@ -4,7 +4,7 @@
  * @see https://gerrit.wikimedia.org/g/mediawiki/extensions/CodeMirror
  */
 /* eslint-disable unicorn/prefer-simple-condition-first */
-/* oxlint-disable @typescript-eslint/class-methods-use-this, unicorn/prefer-regexp-test */
+/* oxlint-disable @typescript-eslint/class-methods-use-this */
 import {Tag} from '@lezer/highlight';
 import {getRegex} from '@bhsd/common';
 import {decodeHTML} from '@bhsd/browser';
@@ -565,8 +565,10 @@ export class MediaWiki {
 		this.linkRegex = new RegExp(String.raw`^\[(?!${urlProtocols})\s*`, 'iu');
 		this.fileRegex = new RegExp(
 			String.raw`^(?:${
-				Object.entries(nsid).filter(([, id]) => id === 6).map(([ns]) => ns).join('|')
-			})\s*:`,
+				Object.entries(nsid).filter(([, id]) => id === 6)
+					.map(([ns]) => ns.replaceAll(/[ _]/gu, '[ _]+'))
+					.join('|')
+			})[\s_]*:`,
 			'iu',
 		);
 		this.redirectRegex = new RegExp(

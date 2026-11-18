@@ -1,11 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## 0.12.3
 
-*2026-11-13*
+*2026-11-29*
 
 **Fixed**
 
 - The [openLinks](./README.md#openlinks) extension for external links containing HTML entities
+- Potential issues associated with the [openLinks](./README.md#openlinks) extension when there are multiple CodeMirror editors on the same page
 
 ## 0.12.2
 
