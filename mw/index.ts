@@ -7,8 +7,8 @@ import {instances} from './util';
 import STYLE from '../css/index.css';
 
 // 每次新增插件都需要修改这里
-const baseVersion = '4.5',
-	addons = ['stickyScroll'];
+const baseVersion = '4.6',
+	addons = ['autocompletion', 'openLinks'];
 
 mw.loader.addStyleTag(STYLE);
 

@@ -13,6 +13,7 @@
 - Keyboard shortcut `Ctrl` + `Shift` + `[`/`Cmd` + `Alt` + `[` now folds all sections and tables at multiple cursors in the MediaWiki mode
 - The [indentGuide](./README.md#indentguide) extension for blank lines
 - ESLint configurations that disable specific global variables using `off` in the JavaScript mode
+- The [openLinks](./README.md#openlinks) extension should only show underlines when `Ctrl`/`Cmd` is pressed
 
 ## 4.8.1
 

@@ -51,8 +51,21 @@ const modKey = isMac ? 'metaKey' : 'ctrlKey',
 	openLinksEffect = StateEffect.define<Pos | null>(),
 	frames = new WeakMap<EditorView, number | undefined>();
 
-const toggleOpenLinks = (view: EditorView, toggle = false): void => {
+const cancelFrame = (view: EditorView): void => {
+	const frame = frames.get(view);
+	if (frame) {
+		cancelAnimationFrame(frame);
+	}
+};
+
+const toggleOpenLinks = (view: EditorView, toggle = false, e?: MouseEvent): void => {
 	view.dom.classList.toggle(openLinksCls, toggle);
+	if (!toggle) {
+		cancelFrame(view);
+		view.dispatch({effects: openLinksEffect.of(null)});
+	} else if (e) {
+		view.dispatch({effects: openLinksEffect.of(view.posAndSideAtCoords(e))});
+	}
 };
 
 const wrapURL = (state: EditorState, range: ActiveRange, str?: boolean): string | ActiveRange => {
@@ -199,15 +212,11 @@ export const getOpenLinksExtension = (
 				}
 			},
 			mousemove(e, view) {
-				const frame = frames.get(view);
-				if (frame) {
-					cancelAnimationFrame(frame);
-				}
+				cancelFrame(view);
 				frames.set(
 					view,
 					requestAnimationFrame(() => {
-						toggleOpenLinks(view, e[modKey]);
-						view.dispatch({effects: openLinksEffect.of(view.posAndSideAtCoords(e))});
+						toggleOpenLinks(view, e[modKey], e);
 					}),
 				);
 			},
