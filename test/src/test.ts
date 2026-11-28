@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as assert from 'assert';
 import {describe, it, after} from '@bhsd/test-util/mocha';
-import {mochaTest, split} from '@bhsd/test-util/parser';
+import {mochaTest, split, esc} from '@bhsd/test-util/parser';
 import parse, {checkNode, parsers} from './parser.js';
 import tests from '../parserTests.json' with {type: 'json'};
 import lezerTests from '../lezerTests.json' with {type: 'json'};
@@ -18,9 +18,6 @@ declare interface ObjNode {
 	to: number;
 	children: this[];
 }
-
-const entities = {'<': '&lt;', '>': '&gt', '&': '&amp;'};
-const escape = (str: string): string => str.replaceAll(/[<>&]/gu, m => entities[m as '<' | '>' | '&']);
 
 mochaTest(
 	tests,
@@ -41,7 +38,7 @@ mochaTest(
 			node = node.nextSibling;
 		}
 		return tokens.map(({name, text}) => {
-			const escaped = escape(text);
+			const escaped = esc(text);
 			return name.trim() ? `<${name}>${escaped}</>` : escaped;
 		}).join('');
 	},
@@ -72,10 +69,10 @@ const objToStr = (code: string, {name, from, to, children}: ObjNode): string => 
 	let output = isToken ? `<${name}>` : '',
 		cur = from;
 	for (const child of children) {
-		output += escape(code.slice(cur, child.from)) + objToStr(code, child);
+		output += esc(code.slice(cur, child.from)) + objToStr(code, child);
 		cur = child.to;
 	}
-	output += escape(code.slice(cur, to)) + (isToken ? `</${name}>` : '');
+	output += esc(code.slice(cur, to)) + (isToken ? `</${name}>` : '');
 	return output;
 };
 

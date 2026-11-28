@@ -100,7 +100,7 @@ export default (
 			}, 100);
 			return {
 				update,
-				destroy() {
+				destroy(): void {
 					clearInterval(timer);
 				},
 			};
