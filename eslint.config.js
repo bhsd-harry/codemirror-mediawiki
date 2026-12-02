@@ -1,6 +1,7 @@
-import {jsDoc, browser, extend, getOxlintConfig} from '@bhsd/code-standard';
+import {jsDoc, browser, reDoS, extend, getOxlintConfig} from '@bhsd/code-standard';
 
 const config = getOxlintConfig(extend(
+	...reDoS,
 	jsDoc,
 	browser,
 	{

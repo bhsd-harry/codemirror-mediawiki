@@ -762,7 +762,8 @@ export class MediaWiki {
 						return this.eatList(stream, state);
 					case '=': {
 						const tmp = stream
-							.match(/^(={0,5})(.+?(=\1\s*)(?:<!--(?!.*-->\s*\S).*)?)$/u);
+							// eslint-disable-next-line redos/no-vulnerable
+							.match(/^(={0,5})(.+(=\1\s*)(?:<!--(?:(?!-->).)*(?:-->\s*)?)?)$/u);
 						// Title
 						if (tmp) {
 							stream.backUp(tmp[2]!.length);
@@ -1318,7 +1319,7 @@ export class MediaWiki {
 				if (stream.eol()) {
 					stream.backUp(str.length);
 					state.tokenize = this.inStr(str, tokens.sectionHeader);
-				} else if (stream.match(/^<!--(?!.*?-->.*?=)/u, false)) {
+				} else if (stream.match(/^<!--(?:(?!-->).)*(?:-->[^=]*)?$/u, false)) {
 					// T171074: handle trailing comments
 					stream.backUp(str.length);
 					state.tokenize = this.inStr('<!--', false, tokens.sectionHeader);
