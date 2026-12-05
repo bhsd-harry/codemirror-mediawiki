@@ -83,6 +83,7 @@ const ranks: Record<CompletionSectionName, number> = {Required: 1, Suggested: 2,
  * 是否是普通维基链接
  * @param name 节点名称
  */
+// eslint-disable-next-line redos/no-vulnerable
 export const isWikiLink = (name: string): boolean => /mw-[\w-]*link-ground/u.test(name);
 
 /**
@@ -532,7 +533,7 @@ export class FullMediaWiki extends MediaWiki {
 				const validFor = /^[a-z\d]*$/iu;
 				if (mt.text[1] === '/') {
 					const mt2 = context
-							.matchBefore(/<[a-z\d]+(?:\s[^<>]*)?>(?:(?!<\/?[a-z]).)*<\/[a-z\d]*$/iu),
+							.matchBefore(/<[a-z\d]+(?:\s[^\n<>]*)?>(?:(?!<\/?[a-z]).)*<\/[a-z\d]*$/iu),
 						target = /^<([a-z\d]+)/iu.exec(mt2?.text ?? '')?.[1]!.toLowerCase(),
 						extTag = extTags.at(-1),
 						closed = /^\s*>/u.test(state.sliceDoc(pos)),

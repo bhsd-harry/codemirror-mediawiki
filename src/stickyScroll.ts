@@ -7,7 +7,7 @@ import {mwSelector} from './constants.js';
 import type {Extension} from '@codemirror/state';
 import type {CodeMirror6} from './codemirror';
 
-const LUA_INDENT_PATTERN = /\bfunction\s*(?:[\w.:]+\s*)?\([^)]*\)(?:\s*--.*)?$|(?:^|\s)(?:then|do|repeat|else)$/u;
+const LUA_INDENT_PATTERN = /\bfunction(?:\s+[\w.:]+)?\s*\([^()]*\)\s*(?:--|$)|(?:^|\s)(?:then|do|repeat|else)$/u;
 
 export default (
 	e: Extension = [],

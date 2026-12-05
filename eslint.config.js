@@ -1,4 +1,4 @@
-import {jsDoc, browser, extend, getOxlintConfig} from '@bhsd/code-standard';
+import {jsDoc, browser, reDoS, extend, getOxlintConfig} from '@bhsd/code-standard';
 import globals from 'globals';
 
 jsDoc.settings.jsdoc.structuredTags ??= {};
@@ -8,6 +8,7 @@ jsDoc.settings.jsdoc.structuredTags.test = {
 };
 
 const config = getOxlintConfig(extend(
+	...reDoS,
 	jsDoc,
 	browser,
 	{

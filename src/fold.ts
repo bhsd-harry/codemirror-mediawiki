@@ -170,6 +170,7 @@ const isComponent = (keys: TagName[]) => (node: SyntaxNode | null): boolean => h
 	 * @param node 语法树节点
 	 */
 	isTemplate = (node: SyntaxNode): boolean =>
+		// eslint-disable-next-line redos/no-vulnerable
 		/-(?:template|ext)[a-z\d-]+ground/u.test(node.name) && !isTemplateBracket(node),
 
 	/** Check if a SyntaxNode is an extension tag bracket (`<` or `>`) */
