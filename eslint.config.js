@@ -1,4 +1,4 @@
-import {jsDoc, browser, reDoS, extend, getOxlintConfig} from '@bhsd/code-standard';
+import {jsDoc, browser, extend, getOxlintConfig, dummyReDoS} from '@bhsd/code-standard';
 import globals from 'globals';
 
 jsDoc.settings.jsdoc.structuredTags ??= {};
@@ -8,9 +8,9 @@ jsDoc.settings.jsdoc.structuredTags.test = {
 };
 
 const config = getOxlintConfig(extend(
-	...reDoS,
 	jsDoc,
 	browser,
+	dummyReDoS,
 	{
 		ignores: ['*-page.js'],
 	},
