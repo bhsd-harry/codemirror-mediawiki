@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 4.8.3
+
+*2026-12-07*
+
+**Added**
+
+- [Autocompletion](./README.md#autocompletion) suggestions for [`mw.date`](https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#mw.date) in the Lua mode
+
 ## 4.8.2
 
 *2026-11-29*

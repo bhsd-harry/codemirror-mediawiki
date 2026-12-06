@@ -77,7 +77,7 @@
 	"dependencies": {
 		"@bhsd/browser": "^2.4.0",
 		"@bhsd/cm-util": "^2.4.3",
-		"@bhsd/codemirror-css-color-picker": "^9.0.1",
+		"@bhsd/codemirror-css-color-picker": "^9.0.2",
 		"@bhsd/codemirror-stickyscroll": "^0.3.2",
 		"@bhsd/common": "^4.2.0",
 		"@bhsd/lezer-abusefilter": "^0.6.0",
