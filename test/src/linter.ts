@@ -3,7 +3,7 @@ import '@bhsd/eslint-browserify';
 import Parser from 'wikiparser-node';
 import 'luacheck-browserify';
 import type {Diagnostic, CodeAction} from 'vscode-languageserver-types';
-import type {AST} from 'wikiparser-node';
+import type {AST, LanguageService as LSP, Token} from 'wikiparser-node';
 
 class LanguageService {
 	lsp = Parser.createLanguageService();
@@ -17,7 +17,7 @@ class LanguageService {
 	}
 
 	findStyleTokens(): AST[] {
-		return (this.lsp as Parser.LanguageService & {findStyleTokens(): Parser.Token[]}).findStyleTokens()
+		return (this.lsp as LSP & {findStyleTokens(): Token[]}).findStyleTokens()
 			.map(token => token.json());
 	}
 
