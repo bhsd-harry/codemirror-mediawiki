@@ -1,6 +1,6 @@
 import {isUnderscore, getBCP47Variants} from '@bhsd/cm-util';
 import type {ConfigData} from 'wikiparser-node';
-import type {MwConfig} from './token';
+import type {MwConfig} from './token.js';
 
 export const tagModes = /* #__PURE__ */ (() => ({
 	...Object.fromEntries([

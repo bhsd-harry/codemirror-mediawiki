@@ -17,7 +17,7 @@ import {lilypond} from './lilypond.js';
 import type {MwConfig as MwConfigBase} from '@bhsd/cm-util';
 import type {StreamParser, StringStream as StringStreamBase} from '@codemirror/language';
 import type {CloseBracketConfig} from '@codemirror/autocomplete';
-import type {TagName} from './config';
+import type {TagName} from './config.js';
 
 export type Style = string | [string];
 declare type Tokenizer<T = Style> = ((stream: StringStream, state: State) => T) & {args?: unknown[]};

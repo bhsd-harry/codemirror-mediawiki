@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 0.12.4
+
+*2026-12-09*
+
+**Fixed**
+
+- Compatibility with `"moduleResolution": "nodenext"` in TypeScript
+
 ## 0.12.3
 
 *2026-11-29*

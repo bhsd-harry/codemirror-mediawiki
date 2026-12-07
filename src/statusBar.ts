@@ -14,7 +14,7 @@ import type {Extension, SelectionRange, Text} from '@codemirror/state';
 import type {Diagnostic} from '@codemirror/lint';
 import type {
 	ExtendedAction,
-} from './lintsource';
+} from './lintsource.js';
 
 declare type Severity = 'error' | 'warning';
 

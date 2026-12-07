@@ -14,7 +14,7 @@ import {pushDecoration} from './util.js';
 import type {ViewUpdate, DecorationSet, PluginValue} from '@codemirror/view';
 import type {Extension, Range} from '@codemirror/state';
 import type {SyntaxNode} from '@lezer/common';
-import type {TagName} from './config';
+import type {TagName} from './config.js';
 
 const isolateSelector = '.cm-bidi-isolate',
 	ltrSelector = '.cm-bidi-ltr',

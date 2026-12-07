@@ -21,7 +21,7 @@ import type {
 	AST,
 	ConfigData,
 } from 'wikiparser-node';
-import type {WikiTag} from './matchTag';
+import type {WikiTag} from './matchTag.js';
 
 declare type Tree = Promise<AST> & {docChanged?: boolean};
 

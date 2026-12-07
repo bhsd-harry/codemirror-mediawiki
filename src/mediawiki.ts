@@ -33,8 +33,8 @@ import type {
 import type {SyntaxNode} from '@lezer/common';
 import type {
 	MwConfig,
-} from './token';
-import type {TagName} from './config';
+} from './token.js';
+import type {TagName} from './config.js';
 
 declare interface CompletionData {
 	state: EditorState;

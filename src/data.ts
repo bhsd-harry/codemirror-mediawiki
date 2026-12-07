@@ -1,4 +1,4 @@
-import type {State, Style} from './token';
+import type {State, Style} from './token.js';
 
 declare interface Token {
 	readonly char?: string | undefined;

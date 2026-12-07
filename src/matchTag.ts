@@ -8,7 +8,7 @@ import type {DecorationSet} from '@codemirror/view';
 import type {EditorState, Range} from '@codemirror/state';
 import type {MatchResult} from '@codemirror/language';
 import type {SyntaxNode} from '@lezer/common';
-import type {TagName} from './config';
+import type {TagName} from './config.js';
 
 declare type TagType = 'ext' | 'html';
 

@@ -24,7 +24,7 @@ import type {
 	ConfigData,
 	LintConfig as LintConfigBase,
 } from 'wikiparser-node';
-import type {DocRange} from './util';
+import type {DocRange} from './util.js';
 
 declare type LintConfig = Extract<LintConfigBase, {h1?: unknown}>
 	| Extract<LintConfigBase, {rules: unknown}> & {statusBar?: boolean};

@@ -1,6 +1,6 @@
 {
 	"name": "@bhsd/codemirror-wikitext",
-	"version": "0.12.3",
+	"version": "0.12.4",
 	"description": "Wikitext mode based on wikimedia/mediawiki-extensions-CodeMirror and language support extensions",
 	"keywords": [
 		"mediawiki",
@@ -55,18 +55,17 @@
 		"@bhsd/browser": "^2.4.0",
 		"@bhsd/cm-util": "^2.4.3",
 		"@bhsd/codemirror-css-color-picker": "^9.0.2",
-		"@bhsd/codemirror-stickyscroll": "^0.3.2",
-		"@bhsd/common": "^4.2.0",
+		"@bhsd/codemirror-stickyscroll": "^0.3.3",
+		"@bhsd/common": "^5.0.0",
 		"@bhsd/stylelint-util": "^2.0.0",
-		"@oxlint/migrate": "^1.95.0",
 		"culori": "^4.0.2",
-		"marked": "^18.3.0",
+		"marked": "^18.4.0",
 		"stylelint-config-recommended": "^19.1.0",
-		"oxlint": "^1.95.0",
+		"oxlint": "^1.96.0",
 		"wikiparser-node": "^2.2.2"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.2.1",
+		"@bhsd/code-standard": "^5.3.0",
 		"@codemirror/autocomplete": "^6.20.4",
 		"@codemirror/commands": "^6.11.2",
 		"@codemirror/language": "^6.13.1",
