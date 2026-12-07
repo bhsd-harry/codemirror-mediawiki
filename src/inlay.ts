@@ -10,7 +10,7 @@ import {
 import type {DecorationSet, ViewUpdate} from '@codemirror/view';
 import type {Extension} from '@codemirror/state';
 import type {InlayHint} from 'vscode-languageserver-types';
-import type {CodeMirror6} from './codemirror';
+import type {CodeMirror6} from './codemirror.js';
 
 declare interface InlayHintEffect {
 	inlayHints: InlayHint[] | undefined;

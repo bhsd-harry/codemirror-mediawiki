@@ -14,9 +14,9 @@ import {markDocTagType, pushDecoration, markLinks, getMarkPlugin} from './util.j
 import type {Extension, Range, EditorState} from '@codemirror/state';
 import type {CompletionContext} from '@codemirror/autocomplete';
 import type {Linter} from 'eslint';
-import type {Mark} from './util';
-import type {CodeMirror6, DecorationPlugin} from './codemirror';
-import type {LintSource} from './lintsource';
+import type {Mark} from './util.js';
+import type {CodeMirror6, DecorationPlugin} from './codemirror.js';
+import type {LintSource} from './lintsource.js';
 
 export const jsCompletion = javascriptLanguage.data.of({autocomplete: scopeCompletionSource(globalThis)});
 

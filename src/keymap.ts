@@ -8,7 +8,7 @@ import {hasTag} from './config.js';
 import type {KeyBinding} from '@codemirror/view';
 import type {EditorState} from '@codemirror/state';
 import type {Tree} from '@lezer/common';
-import type {KeymapConfig} from './keybindings';
+import type {KeymapConfig} from './keybindings.js';
 
 /**
  * @ignore

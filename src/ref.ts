@@ -19,8 +19,8 @@ import type {SyntaxNode} from '@lezer/common';
 import type {
 	AST,
 } from 'wikiparser-node';
-import type {CodeMirror6} from './codemirror';
-import type {WikiTag} from './matchTag';
+import type {CodeMirror6} from './codemirror.js';
+import type {WikiTag} from './matchTag.js';
 
 declare type Tree = Promise<AST> & {docChanged?: boolean};
 

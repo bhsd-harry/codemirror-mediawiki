@@ -37,7 +37,7 @@ import type {Position} from 'vscode-languageserver-types';
 import type {ConfigGetter} from '@bhsd/browser';
 import type {ConfigData} from 'wikiparser-node';
 import type {} from 'types-mediawiki';
-import type {CodeMirror6, DecorationPlugin} from './codemirror';
+import type {CodeMirror6, DecorationPlugin} from './codemirror.js';
 
 export type Mark = (tree: Tree, ranges: readonly DocRange[], state: EditorState, cm?: CodeMirror6) => DecorationSet;
 

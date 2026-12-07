@@ -38,8 +38,8 @@ import type {Rule, Linter} from 'eslint';
 import type {Config} from 'stylelint';
 import type {ConfigGetter} from '@bhsd/browser';
 import type {Option, LiveOption} from '@bhsd/cm-util';
-import type {DocRange} from './util';
-import type {TagName} from './config';
+import type {DocRange} from './util.js';
+import type {TagName} from './config.js';
 
 export type LintSource<T = unknown> = (
 	(state: EditorState) => readonly Diagnostic[] | Promise<readonly Diagnostic[]>

@@ -14,7 +14,7 @@ import {
 import type {EditorView, Command, KeyBinding} from '@codemirror/view';
 import type {SelectionRange} from '@codemirror/state';
 import type {ConfigGetter} from '@bhsd/browser';
-import type {CodeMirror6} from './codemirror';
+import type {CodeMirror6} from './codemirror.js';
 
 const entity = new Map([
 	['"', 'quot'],

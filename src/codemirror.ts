@@ -75,13 +75,13 @@ import type {
 	ConfigData,
 } from 'wikiparser-node';
 import type {LanguageServiceBase} from 'wikiparser-node/dist/extensions/typings';
-import type {foldHandler} from './fold';
-import type {DocRange} from './util';
-import type {detectIndent} from './indent';
-import type {LintSource, LintSources, LintSourceGetter} from './lintsource';
-import type statusBar from './statusBar';
-import type {MwConfig} from './token';
-import type {Selection} from './matchBrackets';
+import type {foldHandler} from './fold.js';
+import type {DocRange} from './util.js';
+import type {detectIndent} from './indent.js';
+import type {LintSource, LintSources, LintSourceGetter} from './lintsource.js';
+import type statusBar from './statusBar.js';
+import type {MwConfig} from './token.js';
+import type {Selection} from './matchBrackets.js';
 
 export type AddonMain<T> = (config?: T, cm?: CodeMirror6) => Extension;
 export type Addon<T> = [AddonMain<T>, Map<string, T>?];

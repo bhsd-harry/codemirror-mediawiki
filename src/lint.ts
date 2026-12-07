@@ -1,6 +1,6 @@
 import type {DecorationSet} from '@codemirror/view';
 import type {Diagnostic} from '@codemirror/lint';
-import type {CodeMirror6} from './codemirror';
+import type {CodeMirror6} from './codemirror.js';
 
 const myFindDiagnostic = (deco: DecorationSet, head: number, anchor = head): Diagnostic | undefined => {
 	let found: Diagnostic | undefined;

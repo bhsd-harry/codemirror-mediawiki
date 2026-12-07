@@ -83,10 +83,10 @@ import type {Extension} from '@codemirror/state';
 import type {
 	LanguageSupport,
 } from '@codemirror/language';
-import type {Addon, AddonMain} from './codemirror';
-import type {LintSourceGetter, LintSource} from './lintsource';
-import type {MwConfig} from './token';
-import type {BracketConfig} from './matchBrackets';
+import type {Addon, AddonMain} from './codemirror.js';
+import type {LintSourceGetter, LintSource} from './lintsource.js';
+import type {MwConfig} from './token.js';
+import type {BracketConfig} from './matchBrackets.js';
 
 export type {MwConfig};
 export {CodeMirror6};

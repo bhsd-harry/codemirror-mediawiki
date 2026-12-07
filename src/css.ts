@@ -3,7 +3,7 @@ import {LanguageSupport, syntaxTree} from '@codemirror/language';
 import {sliceDoc, getCompletions, getMarkPlugin, markLinkBasic} from './util.js';
 import type {Extension} from '@codemirror/state';
 import type {CompletionSource, CompletionResult, Completion} from '@codemirror/autocomplete';
-import type {Dialect, DecorationPlugin, CodeMirror6} from './codemirror';
+import type {Dialect, DecorationPlugin, CodeMirror6} from './codemirror.js';
 
 declare const mediaWiki: object | undefined;
 

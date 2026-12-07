@@ -14,7 +14,7 @@ import type {
 	SignatureHelp as SignatureHelpBase,
 	SignatureInformation,
 } from 'vscode-languageserver-types';
-import type {CodeMirror6} from './codemirror';
+import type {CodeMirror6} from './codemirror.js';
 
 declare interface SignatureHelp extends Omit<SignatureHelpBase, 'signatures'> {
 	signatures: SignatureInformation[] | string[];

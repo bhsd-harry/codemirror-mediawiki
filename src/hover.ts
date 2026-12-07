@@ -25,8 +25,8 @@ import type {
 	Hover,
 } from 'vscode-languageserver-types';
 import type {Marked} from 'marked';
-import type {CodeMirror6} from './codemirror';
-import type {CompletionSectionName, ApiSuggest} from './token';
+import type {CodeMirror6} from './codemirror.js';
+import type {CompletionSectionName, ApiSuggest} from './token.js';
 
 declare const marked: Marked;
 

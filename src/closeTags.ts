@@ -3,7 +3,7 @@ import {syntaxTree} from '@codemirror/language';
 import {getTag, searchTag} from './matchTag.js';
 import {hasTag} from './config.js';
 import type {Extension} from '@codemirror/state';
-import type {TagName} from './config';
+import type {TagName} from './config.js';
 
 const brackets: TagName[] = ['exttagBracket', 'htmltagBracket'];
 

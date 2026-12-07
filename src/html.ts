@@ -9,8 +9,8 @@ import {mediawikiBase} from './mediawiki.js';
 import {lightHighlightStyle} from './theme.js';
 import {markLinkBasic, getMarkPlugin} from './util.js';
 import type {Extension} from '@codemirror/state';
-import type {MwConfig} from './token';
-import type {CodeMirror6} from './codemirror';
+import type {MwConfig} from './token.js';
+import type {CodeMirror6} from './codemirror.js';
 
 export const getCommonSupport = (cm?: CodeMirror6): Extension => [
 	javascript().support,

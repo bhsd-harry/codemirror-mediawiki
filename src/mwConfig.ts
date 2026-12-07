@@ -1,7 +1,7 @@
 import type {ConfigData} from 'wikiparser-node';
 import type {editor} from 'monaco-editor';
-import type {MwConfig} from './token';
-import type {CodeMirror6} from './codemirror';
+import type {MwConfig} from './token.js';
+import type {CodeMirror6} from './codemirror.js';
 
 /**
  * 加载CodeMirror的mediawiki模块需要的设置

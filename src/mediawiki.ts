@@ -55,9 +55,9 @@ import type {Marked} from 'marked';
 import type {
 	MwConfig,
 	CompletionSectionName,
-} from './token';
-import type {TagName} from './config';
-import type {CodeMirror6} from './codemirror';
+} from './token.js';
+import type {TagName} from './config.js';
+import type {CodeMirror6} from './codemirror.js';
 
 declare interface CompletionData {
 	state: EditorState;

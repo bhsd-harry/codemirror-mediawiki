@@ -37,8 +37,8 @@ import type {
 	StateEffect,
 } from '@codemirror/state';
 import type {SyntaxNode, Tree} from '@lezer/common';
-import type {TagName} from './config';
-import type {DocRange} from './util';
+import type {TagName} from './config.js';
+import type {DocRange} from './util.js';
 
 /** @returns 折叠范围或是否继续查找 */
 declare type FoldableLineEndCheck = (from: number, to?: number) => DocRange | boolean;

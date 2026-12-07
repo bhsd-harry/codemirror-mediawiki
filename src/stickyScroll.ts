@@ -5,7 +5,7 @@ import {
 } from '@bhsd/codemirror-stickyscroll';
 import {mwSelector} from './constants.js';
 import type {Extension} from '@codemirror/state';
-import type {CodeMirror6} from './codemirror';
+import type {CodeMirror6} from './codemirror.js';
 
 const LUA_INDENT_PATTERN = /\bfunction(?:\s+[\w.:]+)?\s*\([^()]*\)\s*(?:--|$)|(?:^|\s)(?:then|do|repeat|else)$/u;
 

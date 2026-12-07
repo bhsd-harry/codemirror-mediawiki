@@ -5,7 +5,11 @@
 
 **Added**
 
-- [Autocompletion](./README.md#autocompletion) suggestions for [`mw.date`](https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#mw.date) in the Lua mode
+- [Autocompletion](./README.md#autocompletion) suggestions for [`mw.date`](https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#Date_library) in the Lua mode
+
+**Fixed**
+
+- Compatibility with `"moduleResolution": "nodenext"` in TypeScript
 
 ## 4.8.2
 

@@ -14,8 +14,8 @@ import type {Extension, EditorState} from '@codemirror/state';
 import type {DecorationSet} from '@codemirror/view';
 import type {SyntaxNode} from '@lezer/common';
 import type {} from 'types-mediawiki';
-import type {CodeMirror6} from './codemirror';
-import type {TitleParser} from './token';
+import type {CodeMirror6} from './codemirror.js';
+import type {TitleParser} from './token.js';
 
 declare type ISBNParser = (link: string) => string;
 declare type ActiveRange = readonly [number, number];

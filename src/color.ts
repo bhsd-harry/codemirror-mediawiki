@@ -4,8 +4,8 @@ import {makeColorPicker} from '@bhsd/codemirror-css-color-picker';
 import {hasTag, getTypes} from './config.js';
 import type {Extension} from '@codemirror/state';
 import type {DiscoverColors} from '@bhsd/codemirror-css-color-picker';
-import type {DocRange} from './util';
-import type {TagName} from './config';
+import type {DocRange} from './util.js';
+import type {TagName} from './config.js';
 
 const colorNames = Object.keys(colorsNamed);
 

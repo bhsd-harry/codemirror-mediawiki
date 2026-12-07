@@ -14,11 +14,11 @@ import {
 import {nextDiagnostic} from './lint.js';
 import type {Extension, SelectionRange, Text} from '@codemirror/state';
 import type {Diagnostic} from '@codemirror/lint';
-import type {CodeMirror6} from './codemirror';
+import type {CodeMirror6} from './codemirror.js';
 import type {
 	ExtendedAction,
 	LintSource,
-} from './lintsource';
+} from './lintsource.js';
 
 declare type Severity = 'error' | 'warning';
 

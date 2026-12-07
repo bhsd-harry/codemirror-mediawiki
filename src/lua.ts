@@ -22,9 +22,9 @@ import {lightHighlightStyle} from './theme.js';
 import type {EditorState, Range} from '@codemirror/state';
 import type {CompletionSource, Completion} from '@codemirror/autocomplete';
 import type {SyntaxNode} from '@lezer/common';
-import type {ApiSuggest, LinkSuggestion, TitleParser} from './token';
-import type {Mark} from './util';
-import type {CodeMirror6} from './codemirror';
+import type {ApiSuggest, LinkSuggestion, TitleParser} from './token.js';
+import type {Mark} from './util.js';
+import type {CodeMirror6} from './codemirror.js';
 
 declare interface LuaGlobal {
 	[x: string]: LuaGlobal | 1 | 2 | 3 | 4;
