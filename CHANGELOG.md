@@ -1,7 +1,7 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## 4.8.3
 
-*2026-12-07*
+*2026-12-09*
 
 **Added**
 

@@ -280,6 +280,12 @@ describe('lint sources', () => {
 			await lintsource(state),
 			[
 				{
+					from: 3,
+					to: 4,
+					message: 'Duplicate key "a"',
+					severity: 'warning',
+				},
+				{
 					from: 11,
 					to: 12,
 					message: 'Duplicate key "a"',
@@ -301,6 +307,12 @@ describe('lint sources', () => {
 		assert.deepStrictEqual(
 			await lintsource(state),
 			[
+				{
+					from: 21,
+					to: 22,
+					message: 'Duplicate key "a"',
+					severity: 'warning',
+				},
 				{
 					from: 51,
 					to: 52,
