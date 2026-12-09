@@ -798,23 +798,28 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 			throwInitError();
 		}
 		instances.set(textarea, undefined);
-		if (!lang && ns === undefined) {
-			const {wgAction, wgNamespaceNumber, wgPageContentModel, wgCanonicalSpecialPageName} = mw.config.get();
-			if (wgAction === 'edit' || wgAction === 'submit') {
-				ns = wgNamespaceNumber;
-				lang = wgPageContentModel;
-			} else if (wgCanonicalSpecialPageName === 'Upload') {
-				ns = 6;
-				lang = 'mediawiki';
-			} else if (
-				wgCanonicalSpecialPageName === 'ExpandTemplates'
-				&& (textarea.name === 'wpInput' || textarea.id === 'output')
-			) {
-				ns = 0;
-				lang = 'mediawiki';
-			} else {
-				await mw.loader.using('oojs-ui-windows');
-				lang = await OO.ui.prompt(msg('contentmodel'));
+		if (ns === undefined) {
+			if (!lang) {
+				const {wgAction, wgNamespaceNumber, wgPageContentModel, wgCanonicalSpecialPageName} = mw.config.get();
+				if (wgAction === 'edit' || wgAction === 'submit') {
+					ns = wgNamespaceNumber;
+					lang = wgPageContentModel;
+				} else if (wgCanonicalSpecialPageName === 'Upload') {
+					ns = 6;
+					lang = 'mediawiki';
+				} else if (
+					wgCanonicalSpecialPageName === 'ExpandTemplates'
+					&& (textarea.name === 'wpInput' || textarea.id === 'output')
+				) {
+					ns = 0;
+					lang = 'mediawiki';
+				} else {
+					await mw.loader.using('oojs-ui-windows');
+					lang = await OO.ui.prompt(msg('contentmodel'));
+				}
+			} else if (page) {
+				await mw.loader.using('mediawiki.Title');
+				ns = mw.Title.newFromText(page)?.getNamespaceId();
 			}
 		}
 		let language = lang?.toLowerCase() || 'plain';

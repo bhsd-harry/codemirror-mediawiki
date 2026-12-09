@@ -1,4 +1,13 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 4.9.0
+
+*2026-12-13*
+
+**Added**
+
+- The [lint](./README.md#lint) extension for JSON and JSONC modes now provides quick-fix suggestions from [jsonc-linter](https://www.npmjs.com/package/jsonc-linter)
+- The [`fromTextArea`](./mw/README.md#fromtextarea) static method can now infer the unspecified namespace from the page name on a MediaWiki site
+
 ## 4.8.3
 
 *2026-12-09*

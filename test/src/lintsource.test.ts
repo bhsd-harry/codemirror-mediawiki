@@ -24,7 +24,7 @@ import type {Diagnostic as DiagnosticBase} from '@codemirror/lint';
 import type {LintSource} from '../../dist/lintsource';
 
 declare interface Diagnostic extends Omit<DiagnosticBase, 'actions'> {
-	actions?: {name: string, tooltip?: undefined}[];
+	actions?: {name: string, tooltip?: string | undefined}[];
 }
 
 describe('lintsource position transformation', () => {
@@ -122,6 +122,22 @@ const viewTest = async (
 		diagnostics = await lintsource(view.state);
 	diagnostics.find(({message}) => message.endsWith(')'))!.actions![0]!.apply(view, 0, 0);
 	return view.dispatched;
+};
+
+const applyJsonFix = (doc: string, diagnostics: readonly DiagnosticBase[]): Diagnostic[] => {
+	let tooltip: string | undefined;
+	const minView = {
+		dispatch({changes: {from, to, insert}}: {changes: {from: number, to: number, insert: string}}): void {
+			tooltip = doc.slice(0, from) + insert + doc.slice(to);
+		},
+	};
+	return diagnostics.map(({actions = [], ...rest}): Diagnostic => ({
+		...rest,
+		actions: actions.map(({name, apply}) => {
+			apply(minView as EditorView, rest.from, rest.to);
+			return {name, tooltip};
+		}),
+	}));
 };
 
 describe('lint sources', () => {
@@ -277,25 +293,33 @@ describe('lint sources', () => {
 		const state = createState(text, []);
 		const lintsource = await getJsonLintSource();
 		assert.deepStrictEqual(
-			await lintsource(state),
+			applyJsonFix(text, await lintsource(state)),
 			[
 				{
 					from: 3,
 					to: 4,
 					message: 'Duplicate key "a"',
 					severity: 'warning',
+					actions: [],
 				},
 				{
 					from: 11,
 					to: 12,
 					message: 'Duplicate key "a"',
 					severity: 'warning',
+					actions: [],
 				},
 				{
 					from: 16,
 					to: 16,
 					message: 'Expected "," or "}" instead of end of input',
 					severity: 'error',
+					actions: [
+						{
+							name: 'Close object',
+							tooltip: '{ "a": 1, "a": 2}',
+						},
+					],
 				},
 			],
 		);
@@ -305,25 +329,33 @@ describe('lint sources', () => {
 		const state = createState(text, []);
 		const lintsource = await getJsoncLintSource();
 		assert.deepStrictEqual(
-			await lintsource(state),
+			applyJsonFix(text, await lintsource(state)),
 			[
 				{
 					from: 21,
 					to: 22,
 					message: 'Duplicate key "a"',
 					severity: 'warning',
+					actions: [],
 				},
 				{
 					from: 51,
 					to: 52,
 					message: 'Duplicate key "a"',
 					severity: 'warning',
+					actions: [],
 				},
 				{
 					from: 56,
 					to: 56,
 					message: 'Expected "," or "}" instead of end of input',
 					severity: 'error',
+					actions: [
+						{
+							name: 'Close object',
+							tooltip: '{\n\t// line comment\n\t"a": 1,\n\t/* block comment */\n\t"a": 2}',
+						},
+					],
 				},
 			],
 		);
