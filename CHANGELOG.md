@@ -1,4 +1,10 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 1.0.0
+
+*2026-12-12*
+
+This release marks the first stable version with no change since the last release and compatibility with TypeScript 7.1.1-rc
+
 ## 0.12.4
 
 *2026-12-09*

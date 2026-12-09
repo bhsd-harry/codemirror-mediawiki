@@ -104,7 +104,6 @@ export const htmlTags = /* #__PURE__ */ html.flat(),
  * Once we allow use of other themes, we may want to tweak these values for aesthetic reasons.
  *
  * @see https://lezer.codemirror.net/docs/ref/#highlight.tags
- * @internal
  */
 export const tokens = /* #__PURE__ */ (() => {
 	const table = {} as Record<TagName, string>;
