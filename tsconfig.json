@@ -10,7 +10,6 @@
 		"declaration": true,
 		"rootDir": "src",
 		"outDir": "dist",
-		"alwaysStrict": true,
 		"exactOptionalPropertyTypes": true,
 		"noImplicitAny": true,
 		"noImplicitOverride": true,

@@ -19,6 +19,7 @@
 				"test": "test",
 				"augments": "extends"
 			},
+			"ignoreInternal": true,
 			"ignorePrivate": true,
 			"structuredTags": {
 				"test": {
@@ -423,6 +424,17 @@
 		"promise/prefer-await-to-then": "error",
 		"promise/spec-only": "error",
 		"jsdoc/check-tag-names": "warn",
+		"jsdoc/no-bad-blocks": [
+			"warn",
+			{
+				"preventAllMultiAsteriskBlocks": true
+			}
+		],
+		"jsdoc/require-asterisk-prefix": "warn",
+		"jsdoc/require-hyphen-before-param-description": [
+			"warn",
+			"never"
+		],
 		"jsdoc/require-param-name": "warn",
 		"jsdoc/require-param": [
 			"warn",
@@ -557,7 +569,6 @@
 						"builtinGlobals": false
 					}
 				],
-				"no-unused-private-class-members": "off",
 				"no-use-before-define": [
 					"error",
 					{
@@ -620,7 +631,8 @@
 				"src/*.ts"
 			],
 			"rules": {
-				"arrow-body-style": "off"
+				"arrow-body-style": "off",
+				"jsdoc/no-bad-blocks": "off"
 			}
 		},
 		{
