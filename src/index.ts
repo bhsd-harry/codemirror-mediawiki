@@ -39,9 +39,9 @@ import mediawikiColorPicker from './color.js';
 import {hoverSelector} from './constants.js';
 import escapeKeymap from './escape.js';
 import codeFolding from './fold.js';
-import {mediawikiFold, foldHandler} from './fold.js';
+import {mediawikiFold, foldHandler} from './fold.js'; // eslint-disable-line no-duplicate-imports
 import magicWordHover from './hover.js';
-import {hoverStyle} from './hover.js';
+import {hoverStyle} from './hover.js'; // eslint-disable-line no-duplicate-imports
 import {detectIndent} from './indent.js';
 import indentGuide from './indentGuide.js';
 import inlayHints from './inlay.js';
