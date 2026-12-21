@@ -1,0 +1,9 @@
+{
+	"include": [
+		"dist/**/*.d.ts"
+	],
+	"compilerOptions": {
+		"noEmit": true,
+		"skipLibCheck": true
+	}
+}
