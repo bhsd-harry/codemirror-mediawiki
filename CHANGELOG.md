@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 4.9.1
+
+*2026-12-27*
+
+**Fixed**
+
+- No templates or arguments should be allowed in gallery images in the MediaWiki mode
+
 ## 4.9.0
 
 *2026-12-13*

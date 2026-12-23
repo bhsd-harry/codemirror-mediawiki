@@ -2298,8 +2298,8 @@ export class MediaWiki {
 	@getTokenizer
 	inGallery(section?: boolean): Tokenizer {
 		const style = section ? tokens.error : `${tokens.filePagename} ${tokens.pagename}`,
-			regex = section ? /^(?:[[}\]]|\{(?!\{))+/u : /^(?:[>[}\]]|\{(?!\{)|<(?!!--))+/u,
-			re = section ? /^(?:[^|<[\]{}]|<(?!!--))+/u : /^(?:&#(?:\d+|x[a-f\d]+);|[^#|<>[\]{}])+/u;
+			regex = section ? /^(?:(?!\||<!--).)+/u : /^(?:[>[\]{}]|<(?!!--))+/u,
+			re = /^(?:&#(?:\d+|x[a-f\d]+);|[^#|<>[\]{}])+/u;
 		return (stream, state) => {
 			const space = stream.eatSpace();
 			if (!section && stream.match(/^#\s*/u)) {
@@ -2312,7 +2312,7 @@ export class MediaWiki {
 			} else if (stream.match(regex)) {
 				return makeTagStyle('error', state);
 			}
-			return stream.match(re) || space
+			return !section && stream.match(re) || space
 				? makeStyle(style, state)
 				: this.eatWikiText(section ? style : 'error')(stream, state);
 		};
