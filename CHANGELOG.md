@@ -1,9 +1,13 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## 1.0.0
 
-*2026-12-12*
+*2026-12-27*
 
-This release marks the first stable version with no change since the last release and compatibility with TypeScript 7.1.1-rc
+This release marks the first stable version that is compatible with TypeScript 7.1.2
+
+**Fixed**
+
+- No templates or arguments should be allowed in gallery images
 
 ## 0.12.4
 

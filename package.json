@@ -1,6 +1,6 @@
 {
 	"name": "@bhsd/codemirror-wikitext",
-	"version": "0.12.4",
+	"version": "1.0.0",
 	"description": "Wikitext mode based on wikimedia/mediawiki-extensions-CodeMirror and language support extensions",
 	"keywords": [
 		"mediawiki",
@@ -63,7 +63,7 @@
 		"marked": "^18.4.2",
 		"stylelint-config-recommended": "^19.1.0",
 		"oxlint": "^1.98.0",
-		"wikiparser-node": "^2.3.1"
+		"wikiparser-node": "^2.4.0"
 	},
 	"devDependencies": {
 		"@bhsd/code-standard": "^5.4.0",
@@ -78,7 +78,7 @@
 		"esbuild": "^0.28.2",
 		"eslint": "^10.17.0",
 		"http-server": "^14.1.1",
-		"stylelint": "^18.2.0",
+		"stylelint": "^18.3.0",
 		"typescript": "^6.0.3"
 	}
 }
