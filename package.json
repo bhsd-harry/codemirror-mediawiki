@@ -86,7 +86,7 @@
 		"@bhsd/stylelint-util": "^2.0.0",
 		"culori": "^4.0.2",
 		"stylelint-config-recommended": "^19.1.0",
-		"oxlint": "^1.98.0",
+		"oxlint": "^1.99.0",
 		"wikiparser-node": "^2.4.0"
 	},
 	"devDependencies": {

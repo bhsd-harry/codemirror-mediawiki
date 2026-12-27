@@ -232,18 +232,18 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 	 * @param lang 语言
 	 * @param config 语言设置
 	 * @param isCM 是否使用 CodeMirror
+	 * @param theme 主题
 	 * @param ns 命名空间
 	 * @param page 页面标题
-	 * @param theme 主题
 	 */
 	constructor(
 		textarea: HTMLTextAreaElement,
-		lang?: string,
-		config?: unknown,
-		isCM = true,
+		lang: string | undefined,
+		config: unknown,
+		isCM: boolean,
+		theme: string,
 		ns?: number,
 		page = mw.config.get('wgPageName'),
-		theme?: string,
 	) {
 		if (instances.get(textarea)) {
 			throwInitError();
@@ -260,9 +260,7 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 		this.$textarea = $(textarea);
 		this.#handler = handler;
 		instances.set(textarea, this);
-		if (theme) {
-			this.setTheme(theme);
-		}
+		this.setTheme(theme);
 		this.initialize(config, !isCM);
 		if (isEditor(textarea)) {
 			mw.hook<this[]>(hook).fire(this);
@@ -865,9 +863,9 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 				defer ? undefined : language,
 				dialect,
 				isCM,
+				localStorage.getItem(themeKey) || 'auto',
 				ns,
 				page,
-				localStorage.getItem(themeKey) || 'auto',
 			);
 		cm.dialect = dialect;
 		$textarea.data('CodeMirror6', cm);
