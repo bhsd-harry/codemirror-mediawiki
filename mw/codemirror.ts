@@ -131,7 +131,7 @@ const cmLinters = new Map<string, LintSources | undefined>(),
 const setTheme = (cm: CodeMirror): void => {
 	const isDark = documentElement.classList.contains('skin-theme-clientpref-night')
 		|| documentElement.classList.contains('skin-theme-clientpref-os') && mediaQuery.matches
-		|| documentElement.getAttribute('color-mode') === 'dark';
+		|| documentElement.classList.contains('dark'); // Moeskin
 	cm.setTheme(isDark ? 'dark' : 'light', true);
 };
 
@@ -205,6 +205,7 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 	#monacoHandler: ((key: string) => void) | undefined;
 	#observer: MutationObserver | undefined;
 	#syncTimer: number | undefined;
+	#theme = 'monokai';
 	#listener: (() => void) | undefined = () => {
 		setTheme(this);
 	};
@@ -233,6 +234,7 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 	 * @param isCM 是否使用 CodeMirror
 	 * @param ns 命名空间
 	 * @param page 页面标题
+	 * @param theme 主题
 	 */
 	constructor(
 		textarea: HTMLTextAreaElement,
@@ -241,6 +243,7 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 		isCM = true,
 		ns?: number,
 		page = mw.config.get('wgPageName'),
+		theme?: string,
 	) {
 		if (instances.get(textarea)) {
 			throwInitError();
@@ -257,6 +260,9 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 		this.$textarea = $(textarea);
 		this.#handler = handler;
 		instances.set(textarea, this);
+		if (theme) {
+			this.setTheme(theme);
+		}
 		this.initialize(config, !isCM);
 		if (isEditor(textarea)) {
 			mw.hook<this[]>(hook).fire(this);
@@ -383,7 +389,7 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 		this.#editor = Monaco.editor.create(this.#container, {
 			model: this.#model,
 			automaticLayout: true,
-			theme: 'monokai',
+			theme: this.#theme,
 			readOnly: textarea.readOnly,
 			wordWrap: wrapping ? 'on' : 'off',
 			wordBreak: 'keepAll',
@@ -751,15 +757,16 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 	override setTheme(theme: string, auto?: boolean): void {
 		if (theme === 'auto') {
 			this.#observer ??= getObserver(this);
-			this.#observer.observe(documentElement, {attributes: true, attributeFilter: ['class', 'color-mode']});
+			this.#observer.observe(documentElement, {attributes: true, attributeFilter: ['class']});
 			mediaQuery.addEventListener('change', this.#listener!);
 			setTheme(this);
 			return;
 		} else if (!auto) {
 			this.#removeThemeListener();
 		}
+		this.#theme = monacoThemes.get(theme) ?? theme;
 		if (this.#editor) {
-			this.#editor.updateOptions({theme: monacoThemes.get(theme) ?? theme});
+			this.#editor.updateOptions({theme: this.#theme});
 			return;
 		}
 		super.setTheme(theme);
@@ -849,10 +856,19 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 				prefs.delete('wikiEditor');
 			}
 		}
+		await loadJSON;
 		/** @todo 已停止支持Vue，一段时间后移除额外逻辑 */
 		const isCM = language === 'vue' || !useMonaco.has(monacoPrefLangs.get(language) ?? language),
 			defer = isCM && (isWiki || language === 'lua'),
-			cm = new CodeMirror(textarea, defer ? undefined : language, dialect, isCM, ns, page);
+			cm = new CodeMirror(
+				textarea,
+				defer ? undefined : language,
+				dialect,
+				isCM,
+				ns,
+				page,
+				localStorage.getItem(themeKey) || 'auto',
+			);
 		cm.dialect = dialect;
 		$textarea.data('CodeMirror6', cm);
 		if (defer) {
@@ -861,18 +877,16 @@ export class CodeMirror extends CodeMirror6 implements CodeMirrorBase {
 				isWiki ? await getMwConfig(tagModes) : await prepareSuggest(cm.page, true),
 			);
 		}
-		await Promise.all([loadJSON, cm.#init]);
+		await cm.#init;
 		cm.prefer(allPrefs);
 		const indent = localStorage.getItem(indentKey),
-			col = Number(localStorage.getItem(colKey)),
-			theme = localStorage.getItem(themeKey) || 'auto';
+			col = Number(localStorage.getItem(colKey));
 		if (indent) {
 			cm.setIndent(indent);
 		}
 		if (col > 0) {
 			cm.setColumnGuide(col);
 		}
-		cm.setTheme(theme);
 		if (resize) {
 			cm.view?.dispatch({
 				effects: StateEffect.appendConfig.of(

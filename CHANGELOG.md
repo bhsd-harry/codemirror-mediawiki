@@ -6,6 +6,7 @@
 **Fixed**
 
 - No templates or arguments should be allowed in gallery images in the MediaWiki mode
+- The [`fromTextArea`](./mw/README.md#fromtextarea) static method now applies the theme during first painting of the editor on a MediaWiki site
 
 ## 4.9.0
 

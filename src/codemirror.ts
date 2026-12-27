@@ -237,6 +237,7 @@ export class CodeMirror6 {
 	#col = 0;
 	#nestedMWLanguage: Language | undefined;
 	#lintSources: LintSource[] = [];
+	#themeName = 'light';
 	#customHighlightStyles = getDefaultCustomHighlightStyles();
 	#font: string | false | undefined;
 	#syncTimer: number | undefined;
@@ -344,7 +345,7 @@ export class CodeMirror6 {
 				this.#extraKeys.of([]),
 				this.#phrases.of(EditorState.phrases.of(phrases)),
 				this.#lineWrapping.of(EditorView.lineWrapping),
-				this.#theme.of(light),
+				this.#theme.of(themes.get(this.#themeName)!),
 				this.#customHighlight.of(this.#getCustomHighlightExtension()),
 				this.#indent.of(this.#getIndent(value)),
 				this.#column.of([]),
@@ -831,6 +832,7 @@ export class CodeMirror6 {
 	 */
 	setTheme(theme: string): void {
 		if (themes.has(theme)) {
+			this.#themeName = theme;
 			this.#view?.dispatch({
 				effects: [
 					this.#theme.reconfigure(themes.get(theme)!),
