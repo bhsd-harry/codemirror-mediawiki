@@ -316,7 +316,7 @@ const create = (state: EditorState): Tooltip | null => {
 							class: foldSelector.slice(1),
 							title: state.phrase('Fold template or extension tag'),
 						},
-						'\uff0d',
+						'\uFF0D',
 					);
 					dom.dataset['from'] = String(from);
 					dom.dataset['to'] = String(to);

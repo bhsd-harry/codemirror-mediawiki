@@ -9,7 +9,7 @@ const lang = html(mwConfig),
 	[source] = state.languageDataAt<CompletionSource>('autocomplete', 0, 0);
 
 /* eslint-disable regexp/no-useless-escape, regexp/letter-case, regexp/hexadecimal-escape */
-// oxlint-disable-next-line require-unicode-regexp, no-useless-escape
+// oxlint-disable-next-line require-unicode-regexp, no-useless-escape, unicorn/escape-case
 const mockTest = autocompletionTest(source!, lang, /^\/?[:\-\.\w\u00b7-\uffff]*$/);
 /* eslint-enable regexp/no-useless-escape, regexp/letter-case, regexp/hexadecimal-escape */
 

@@ -82,7 +82,7 @@
 		"@bhsd/codemirror-stickyscroll": "^0.3.3",
 		"@bhsd/common": "^5.0.0",
 		"@bhsd/lezer-abusefilter": "^1.0.0",
-		"@bhsd/lezer-json": "^2.4.1",
+		"@bhsd/lezer-json": "^2.4.2",
 		"@bhsd/stylelint-util": "^2.0.0",
 		"culori": "^4.0.2",
 		"stylelint-config-recommended": "^19.1.0",
@@ -90,7 +90,7 @@
 		"wikiparser-node": "^2.4.0"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.4.0",
+		"@bhsd/code-standard": "^5.5.0",
 		"@bhsd/nodejs": "^1.5.0",
 		"@bhsd/eslint-browserify": "^10.17.0",
 		"@bhsd/test-util": "^3.4.2",
