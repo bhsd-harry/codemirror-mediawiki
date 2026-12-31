@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## 4.9.2
+
+*2027-01-01*
+
+**Fixed**
+
+- Failed to load [eslint-plugin-vue](https://eslint.vuejs.org/) in the Vue mode
+
 ## 4.9.1
 
 *2026-12-27*

@@ -49,7 +49,7 @@ declare interface MixedDiagnostic extends Omit<DiagnosticBase, 'range' | 'messag
 }
 
 export const stylelintRepo = 'npm/@bhsd/stylelint-browserify@18';
-export const eslintRepo = 'npm/@bhsd/eslint-browserify@10',
+export const eslintRepo = 'npm/@bhsd/eslint-browserify/+esm',
 	/** @todo 替换为专为MediaWiki准备的ES10 bundle以减小体积 */
 	luacheckRepo = 'npm/luacheck-browserify';
 

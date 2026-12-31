@@ -1,6 +1,6 @@
 {
 	"name": "@bhsd/codemirror-mediawiki",
-	"version": "4.9.1",
+	"version": "4.9.2",
 	"description": "Modified CodeMirror mode based on wikimedia/mediawiki-extensions-CodeMirror",
 	"keywords": [
 		"mediawiki",
@@ -53,9 +53,9 @@
 		"lint": "node --run lint:redos && node --run lint:css && node --run lint:md",
 		"migrate": "oxlint-migrate",
 		"prof": "node test/dist/prof.js",
-		"server": "node --run test:end; http-server .. -c-1 --cors -s &",
+		"server": "node --run test:end; myServer .. &",
 		"test": "rm -rf test/dist/; tsc -p test/tsconfig.json && testUtil test/dist/*.test.js test/dist/test.js",
-		"test:end": "pkill -x http-server",
+		"test:end": "pkill -x my-server",
 		"test:real": "node test/dist/real.js",
 		"test:math": "testUtil test/dist/math.js",
 		"size": "mySize dist/wiki.min.js",
@@ -76,7 +76,7 @@
 		"@codemirror/view": "^6.39.0"
 	},
 	"dependencies": {
-		"@bhsd/browser": "^2.4.1",
+		"@bhsd/browser": "^2.5.0",
 		"@bhsd/cm-util": "^2.4.3",
 		"@bhsd/codemirror-css-color-picker": "^9.0.3",
 		"@bhsd/codemirror-stickyscroll": "^0.3.3",
@@ -112,9 +112,8 @@
 		"esbuild": "^0.28.2",
 		"eslint": "^10.17.0",
 		"globals": "^17.15.0",
-		"http-server": "^14.1.1",
 		"luacheck-browserify": "^1.3.0",
-		"marked": "^18.4.2",
+		"marked": "^18.4.4",
 		"monaco-editor": "^0.58.0",
 		"stylelint": "^18.3.0",
 		"types-mediawiki": "^2.2.0",
