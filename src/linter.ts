@@ -41,7 +41,7 @@ declare interface MixedDiagnostic extends Omit<DiagnosticBase, 'range' | 'messag
 	to?: number;
 }
 
-export const stylelintRepo = 'npm/@bhsd/stylelint-browserify';
+export const stylelintRepo = 'npm/@bhsd/stylelint-browserify@18';
 
 /**
  * 计算位置

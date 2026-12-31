@@ -39,8 +39,8 @@
 		"lint:md": "myMarkdownlint",
 		"lint": "node --run lint:redos && node --run lint:css && node --run lint:md",
 		"migrate": "oxlint-migrate",
-		"server": "node --run test:end; http-server .. -c-1 --cors -s &",
-		"test:end": "pkill -x http-server",
+		"server": "node --run test:end; myServer .. &",
+		"test:end": "pkill -x my-server",
 		"diff": "bash diff.sh"
 	},
 	"peerDependencies": {
@@ -53,14 +53,14 @@
 		"@codemirror/view": "^6.39.0"
 	},
 	"dependencies": {
-		"@bhsd/browser": "^2.4.1",
+		"@bhsd/browser": "^2.5.0",
 		"@bhsd/cm-util": "^2.4.3",
 		"@bhsd/codemirror-css-color-picker": "^9.0.3",
 		"@bhsd/codemirror-stickyscroll": "^0.3.3",
 		"@bhsd/common": "^5.0.0",
 		"@bhsd/stylelint-util": "^2.0.0",
 		"culori": "^4.0.2",
-		"marked": "^18.4.2",
+		"marked": "^18.4.4",
 		"stylelint-config-recommended": "^19.1.0",
 		"oxlint": "^1.99.0",
 		"wikiparser-node": "^2.4.0"
@@ -77,7 +77,6 @@
 		"diff2html-cli": "^6.2.4",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.17.0",
-		"http-server": "^14.1.1",
 		"stylelint": "^18.3.0",
 		"typescript": "^6.0.3"
 	}
