@@ -13,7 +13,7 @@ else
 	do
 		gsed -i -E "s/\"version\": \".+\"/\"version\": \"$1\"/" "$x"
 	done
-	npm run lint && npm run build && npm test && npm run test:math && npm run test:real
+	node --run lint && node --run build && node --run test && node --run test:math && node --run test:real
 	if [[ $? -eq 0 ]]
 	then
 		git add -A
